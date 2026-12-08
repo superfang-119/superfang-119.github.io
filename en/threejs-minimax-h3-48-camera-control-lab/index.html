@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock &amp; 5-Actor Blocking | Fang Zhiwei — MiniMax H3 Local GPU Lab</title>
+  <meta name="description" content="185 verified GPU runs mapping exact MiniMax H3 3D control thresholds: wireframe vs solid clay (Edge F1 0.5088), keep_steps=2 fog cutoff (20.8% to 2.9%), 24.0fps vocoder pitch lock, and surgical mask editing." />
+  <meta name="keywords" content="Three.js MiniMax H3 camera control, MiniMax H3 gray fog fix, keep_steps=2 ComfyUI, MiniMax H3 24fps audio pitch, MiniMax H3 wireframe ControlNet" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://835213.xyz/en/threejs-minimax-h3-48-camera-control-lab/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://835213.xyz/zh/threejs-minimax-h3-48-camera-control-lab/" />
+  <link rel="alternate" hreflang="en" href="https://835213.xyz/en/threejs-minimax-h3-48-camera-control-lab/" />
+  <link rel="alternate" hreflang="x-default" href="https://835213.xyz/zh/threejs-minimax-h3-48-camera-control-lab/" />
+  <link rel="alternate" type="application/rss+xml" title="MiniMax H3 Lab RSS" href="/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:title" content="Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock &amp; 5-Actor Blocking | Fang Zhiwei — MiniMax H3 Local GPU Lab" />
+  <meta property="og:description" content="185 verified GPU runs mapping exact MiniMax H3 3D control thresholds: wireframe vs solid clay (Edge F1 0.5088), keep_steps=2 fog cutoff (20.8% to 2.9%), 24.0fps vocoder pitch lock, and surgical mask editing." />
+  <meta property="og:url" content="https://835213.xyz/en/threejs-minimax-h3-48-camera-control-lab/" />
+  <meta property="og:image" content="https://835213.xyz/assets/threejs-minimax-h3-48-camera-control-lab/cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@superfang119" />
+  <meta name="twitter:title" content="Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock &amp; 5-Actor Blocking | Fang Zhiwei — MiniMax H3 Local GPU Lab" />
+  <meta name="twitter:description" content="185 verified GPU runs mapping exact MiniMax H3 3D control thresholds: wireframe vs solid clay (Edge F1 0.5088), keep_steps=2 fog cutoff (20.8% to 2.9%), 24.0fps vocoder pitch lock, and surgical mask editing." />
+  <meta name="twitter:image" content="https://835213.xyz/assets/threejs-minimax-h3-48-camera-control-lab/cover.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock & 5-Actor Blocking",
+      "description": "185 verified GPU runs mapping exact MiniMax H3 3D control thresholds: wireframe vs solid clay (Edge F1 0.5088), keep_steps=2 fog cutoff (20.8% to 2.9%), 24.0fps vocoder pitch lock, and surgical mask editing.",
+      "image": [
+        "https://835213.xyz/assets/threejs-minimax-h3-48-camera-control-lab/cover.png"
+      ],
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-06",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://835213.xyz/en/threejs-minimax-h3-48-camera-control-lab/",
+      "keywords": "Three.js MiniMax H3 camera control, MiniMax H3 gray fog fix, keep_steps=2 ComfyUI, MiniMax H3 24fps audio pitch, MiniMax H3 wireframe ControlNet",
+      "author": {
+        "@type": "Person",
+        "name": "Fang Zhiwei",
+        "url": "https://x.com/superfang119",
+        "sameAs": [
+          "https://x.com/superfang119",
+          "https://github.com/superfang-119",
+          "https://835213.xyz/"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Fang Zhiwei",
+        "url": "https://835213.xyz/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://835213.xyz/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock & 5-Actor Blocking",
+          "item": "https://835213.xyz/en/threejs-minimax-h3-48-camera-control-lab/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I eliminate gray fog when using 3D renders with MiniMax H3 in ComfyUI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Render a high-contrast white wireframe on pure black (Edge F1 = 0.5088, leakage 0.0073), or stop solid clay guidance at keep_steps = 2 (end_percent = 0.25) to drop gray fog from 20.82% down to 2.89%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does 60fps screen capture distort native audio pitch in MiniMax H3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MiniMax H3 anchors native 48kHz audio synthesis to 24.0fps. Feeding 60fps drops pitch by -60% and 12fps shifts pitch +100%; always export or remux 3D guides to constant 24.0fps."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --soft: #F1F5F9;
+  --ink: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --brand: #2563EB;
+  --brand-soft: #EFF6FF;
+  --ok: #059669;
+  --ok-soft: #ECFDF5;
+  --code-bg: #0F172A;
+  --code-ink: #E2E8F0;
+  --r: 16px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-in {
+  max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.brand { font-weight: 800; font-size: 16px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); display: inline-block; }
+.nav { display: flex; gap: 14px; align-items: center; font-size: 13px; font-weight: 600; flex-wrap: wrap; }
+.pill {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+}
+.pill.x { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
+.wrap.article { max-width: 860px; }
+.hero {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 28px; box-shadow: 0 10px 28px rgba(15,23,42,0.05); margin-bottom: 28px;
+}
+.eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 700; color: var(--brand);
+  background: var(--brand-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+h1 { margin: 0 0 12px; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.28; letter-spacing: -0.02em; }
+.lead { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+.meta-row { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.cta-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  padding: 14px 16px; border-radius: 12px; background: var(--brand-soft); border: 1px solid #BFDBFE;
+  margin: 18px 0;
+}
+.btn {
+  display: inline-block; padding: 8px 15px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+}
+.btn.primary { background: var(--brand); color: #FFF; border-color: var(--brand); }
+.btn.dark { background: #0F172A; color: #FFF; border-color: #0F172A; }
+.cover-img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; margin: 16px 0 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 4px 14px rgba(15,23,42,0.03);
+}
+.card img { width: 100%; aspect-ratio: 5/2; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-cat { font-size: 11px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.04em; }
+.card-title { margin: 0; font-size: 17px; line-height: 1.4; }
+.card-title a { color: var(--ink); }
+.card-desc { margin: 0; font-size: 13px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+.sec-h { font-size: 22px; margin: 32px 0 14px; letter-spacing: -0.01em; }
+.toc {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 20px; margin: 18px 0 26px;
+}
+.toc strong { display: block; font-size: 13px; margin-bottom: 8px; color: var(--muted); }
+.toc ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.toc li { margin: 4px 0; }
+.prose {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 28px; box-shadow: 0 4px 18px rgba(15,23,42,0.03);
+}
+.prose h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 14px; border-top: 1px solid var(--border); line-height: 1.35; }
+.prose h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+.prose h3 { font-size: 18px; margin: 24px 0 10px; line-height: 1.4; }
+.prose p { margin: 0 0 14px; font-size: 15.5px; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 22px; font-size: 15px; }
+.prose li { margin: 6px 0; }
+.prose blockquote {
+  margin: 18px 0; padding: 14px 18px; border-left: 4px solid var(--brand);
+  background: var(--soft); border-radius: 0 12px 12px 0;
+}
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.prose pre { background: var(--code-bg); color: var(--code-ink); padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.55; }
+.prose pre code { background: none; padding: 0; color: inherit; }
+.media-fig { margin: 22px 0; }
+.media-fig img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+.media-fig figcaption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+.video-cta {
+  margin: 20px 0; padding: 16px 18px; border-radius: 14px;
+  background: #0F172A; color: #F8FAFC;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.v-badge { font-size: 11px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.05em; }
+.v-title { font-size: 14px; font-weight: 600; color: #E2E8F0; }
+.v-btn { align-self: flex-start; background: #2563EB; color: #FFF; padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+th { background: var(--soft); font-weight: 700; }
+.faq-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 24px; margin-top: 26px; }
+.faq-box h2 { margin: 0 0 12px; font-size: 20px; }
+.faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item h3 { margin: 0 0 6px; font-size: 15.5px; }
+.faq-item p { margin: 0; font-size: 14px; color: var(--muted); }
+.rel-box { margin-top: 28px; }
+.breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+footer {
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+@media (max-width: 640px) {
+  .prose, .hero { padding: 18px; }
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="/en/"><span class="brand-dot"></span><span>Fang Zhiwei — MiniMax H3 Local GPU Lab</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="https://835213.xyz/minimax-h3-ugc-kit/en/">AI UGC Kit</a>
+        <a href="https://835213.xyz/comfyui-minimax-h3-3d-kit/">3D Wireframe Kit</a>
+        <a class="pill" href="/zh/threejs-minimax-h3-48-camera-control-lab/">中文</a>
+        <a class="pill x" href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">@superfang119</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap article">
+
+<div class="breadcrumb"><a href="/en/">Home</a> / 3D Camera Control / 2026-12-01</div>
+<header class="hero">
+  <span class="eyebrow">3D Camera Control</span>
+  <h1>Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock &amp; 5-Actor Blocking</h1>
+  <p class="lead">185 verified GPU runs mapping exact MiniMax H3 3D control thresholds: wireframe vs solid clay (Edge F1 0.5088), keep_steps=2 fog cutoff (20.8% to 2.9%), 24.0fps vocoder pitch lock, and surgical mask editing.</p>
+  <div class="meta-row">
+    <span>Author: Fang Zhiwei (@superfang119)</span>
+    <span>Published: 2026-12-01</span>
+    <span>Updated: 2026-12-06</span>
+  </div>
+  <div class="cta-bar"><a class="btn dark" href="https://x.com/superfang119/article/2127594327048409094" target="_blank" rel="noopener noreferrer">Read Original X Article & Watch 48kHz Videos →</a><a class="btn primary" href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">Follow @superfang119 on X</a><a class="btn" href="/zh/threejs-minimax-h3-48-camera-control-lab/">阅读完整中文实测全文</a></div>
+  <img class="cover-img" src="/assets/threejs-minimax-h3-48-camera-control-lab/cover.png" alt="Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock &amp; 5-Actor Blocking" />
+</header>
+<nav class="toc" aria-label="Table of contents"><strong>On This Page</strong><ul><li><a href="#sec-1-executive-summary-48-boundary-experi">Executive Summary: 48 Boundary Experiments &amp; 185 Real-GPU Videos</a></li><li><a href="#sec-2-1-stop-feeding-full-step-solid-clay-">1. Stop Feeding Full-Step Solid Clay — Use White Wireframe on Black</a></li><li><a href="#sec-3-2-hard-engineering-thresholds-cheat-">2. Hard Engineering Thresholds (Cheat Sheet)</a></li><li><a href="#sec-4-3-why-non-24fps-3d-guides-destroy-na">3. Why Non-24fps 3D Guides Destroy Native 48kHz Audio</a></li><li><a href="#sec-5-4-camera-optics-5-actor-blocking-hig">4. Camera Optics &amp; 5-Actor Blocking Highlights</a></li></ul></nav>
+<article class="prose">
+<h2 id="sec-1-executive-summary-48-boundary-experi">Executive Summary: 48 Boundary Experiments &amp; 185 Real-GPU Videos</h2>
+<p>Controlling complex camera motion (Hitchcock dolly zoom, 360° barrel rolls, 5-actor crossing choreography) in <strong>MiniMax H3</strong> via text prompts alone is a slot machine. Feeding <strong>Three.js 3D proxy animations</strong> into ComfyUI fixes spatial control — until you hit hidden physical traps: <strong>20.82% gray clay fog</strong>, <strong>-60% audio pitch collapse</strong>, and <strong>background studio-patch artifacts</strong>.</p>
+<p>Over 48 controlled experiments (<strong>185/185 verified video variants</strong> evaluated via optical flow, Edge F1, HSV identity tracking, and audio spectral analysis), we mapped the exact engineering thresholds for deterministic Three.js × MiniMax H3 production.</p>
+<blockquote><p><strong>Open-Source Companion Toolkit (MIT)</strong>: You can download or run our zero-dependency 24.0fps wireframe studio, <code>keep_steps=2</code> recipes, and frame guard CLI directly at <a href="https://superfang-119.github.io/comfyui-minimax-h3-3d-kit/" target="_blank" rel="noopener noreferrer">ComfyUI MiniMax H3 3D Kit</a>.</p></blockquote>
+<h2 id="sec-2-1-stop-feeding-full-step-solid-clay-">1. Stop Feeding Full-Step Solid Clay — Use White Wireframe on Black</h2>
+<p>In our 5-channel same-seed test (<code>E12</code> — Lambert clay, flat shading, normal map, depth map, and wireframe), solid gray clay polluted realistic skin and lighting with <strong>20.82% low-saturation gray fog</strong>.</p>
+<ul><li><strong>Winner — White Wireframe on Pure Black</strong>: Achieved the highest structural alignment (<strong>Edge F1 = 0.5088</strong>, <code>3×</code> stronger than clay) and the lowest material contamination (<strong>0.0073</strong>). Wireframe passes lock vanishing points and silhouettes while leaving interior pixels free for natural skin and lighting.</li><li><strong>Fallback if you only have solid clay meshes (<code>E36</code>)</strong>: Truncate guidance at <strong><code>keep_steps = 2</code></strong> (end at <code>10%–15%</code> of total steps; step 2 of 20, or step 1 of 8-step Turbo). Clay contamination drops off a cliff from <code>0.106</code> down to <code>0.0147</code> (gray fog <code>20.82% → 2.89%</code>).</li></ul>
+<h2 id="sec-3-2-hard-engineering-thresholds-cheat-">2. Hard Engineering Thresholds (Cheat Sheet)</h2>
+<div class="table-wrap"><table><thead><tr><th>Control Dimension</th><th>Golden Threshold</th><th>Hardware Evidence (185 Runs)</th></tr></thead><tbody><tr><td><strong>3D Proxy Channel</strong></td><td>White Wireframe on Black (<code>1–2px</code>)</td><td><code>Edge F1 = 0.5088</code>, contamination <code>0.0073</code></td></tr><tr><td><strong>Solid Clay Cutoff</strong></td><td><code>keep_steps = 2</code> (<code>end_percent = 0.25</code>)</td><td>Drops gray fog from <code>20.82%</code> → <code>2.89%</code></td></tr><tr><td><strong>Text vs. 3D Priority</strong></td><td><code>controlnet_strength &gt;= 0.70</code></td><td>Motion dot product <code>+0.9776</code> (<code>0.35</code> loses at <code>-0.9999</code>)</td></tr><tr><td><strong>Minimum Subject Height</strong></td><td><code>&gt;= 10%</code> of frame height</td><td><code>93.55%</code> recall at 10% vs. <code>29.03%</code> collapse at 5%</td></tr><tr><td><strong>Guide Video Frame Rate</strong></td><td>Exact <strong><code>24.0 fps</code></strong></td><td><code>60fps</code> collapses audio pitch <code>-60%</code>; <code>12fps</code> shifts <code>+100%</code></td></tr><tr><td><strong>Multi-Actor Occlusion</strong></td><td><code>&lt;= 24 frames</code> (<code>1.0s</code>)</td><td>5-actor crossing weave achieves <code>1.0</code> ID Re-ID (<code>HSV 0.95–0.99</code>)</td></tr><tr><td><strong>Local Surgical Inpaint</strong></td><td><code>mask_source</code> + Same Seed</td><td>Swaps a single teacup while freezing <code>80%–90%</code> untouched pixels (<code>SSIM 0.90</code>)</td></tr><tr><td><strong>Temporal Aliasing Trap</strong></td><td>Avoid <code>3-frame</code> (<code>8.0 Hz</code>) cycles</td><td><code>2f</code> and <code>4f</code> show <code>0.0 Hz</code> error; <code>3f</code> severely ghosts (<code>0.8504</code>)</td></tr></tbody></table></div>
+<h2 id="sec-4-3-why-non-24fps-3d-guides-destroy-na">3. Why Non-24fps 3D Guides Destroy Native 48kHz Audio</h2>
+<p>Browser screen capture defaults to <code>60fps</code> or variable frame rates. Because MiniMax H3 ties its native audio vocoder directly to a <code>24.0 fps</code> grid, feeding a <code>60fps</code> guide video produces intact visuals paired with slowed, <code>-60%</code> deep-pitched audio — while <code>12fps</code> creates <code>+100%</code> chipmunk speech. Always render or remux 3D guides to exact constant <code>24.0 fps</code> before ComfyUI ingestion.</p>
+<h2 id="sec-5-4-camera-optics-5-actor-blocking-hig">4. Camera Optics &amp; 5-Actor Blocking Highlights</h2>
+<ul><li><strong>Hitchcock Dolly Zoom (<code>E02</code>)</strong>: Simultaneous backward dolly + narrow-to-wide FOV counter-tracking held foreground subject height at <strong><code>CV = 0.0</code></strong> while compressing background skyscrapers.</li><li><strong>360° Barrel Roll (<code>E03</code>)</strong>: Full Z-axis camera roll preserved real-world gravity on chandeliers and walking pedestrians.</li><li><strong>5-Actor Corridor Weave (<code>E15</code>)</strong>: Five color-coded capsule proxies crossing paths maintained <strong>100% identity preservation</strong> with zero face-swap or outfit bleed.</li></ul>
+</article>
+<section class="faq-box"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How do I eliminate gray fog when using 3D renders with MiniMax H3 in ComfyUI?</h3><p>Render a high-contrast white wireframe on pure black (Edge F1 = 0.5088, leakage 0.0073), or stop solid clay guidance at keep_steps = 2 (end_percent = 0.25) to drop gray fog from 20.82% down to 2.89%.</p></div><div class="faq-item"><h3>Why does 60fps screen capture distort native audio pitch in MiniMax H3?</h3><p>MiniMax H3 anchors native 48kHz audio synthesis to 24.0fps. Feeding 60fps drops pitch by -60% and 12fps shifts pitch +100%; always export or remux 3D guides to constant 24.0fps.</p></div></section>
+<div class="cta-bar" style="margin-top:26px;">
+  <span><strong>Want the embedded 48kHz comparison videos, extra benchmarks, or live Q&A?</strong></span>
+  <a class="btn dark" href="https://x.com/superfang119/status/2127594327048409094" target="_blank" rel="noopener noreferrer">Join the Discussion on X →</a>
+</div>
+<section class="rel-box"><h2 class="sec-h">More MiniMax H3 Local Benchmarks</h2><div class="grid"><article class="card"><div class="card-body"><span class="card-cat">Master Index</span><h3 class="card-title"><a href="/en/minimax-h3-master-index-153/">MiniMax H3 Local GPU Master Index (153 Guides): 6GB to Mac Benchmarks, 98s 1080p &amp; 30s Long Takes</a></h3><p class="card-desc">Complete hub of 153 hardware-verified MiniMax H3 field guides across 6GB/8GB/12GB/16GB/Mac/24GB+ setups, covering tela 98.4s 1080p zero-VAE decoding, CodecOPSD 4x Ref2VA speedup, 3D wireframe camera control, and 30s non-looping takes.</p></div></article><article class="card"><div class="card-body"><span class="card-cat">Master Index</span><h3 class="card-title"><a href="/en/minimax-h3-master-index-133/">MiniMax H3 Local Filmmaking Master Index: 133 Hardware-Verified Guides &amp; Benchmarks</a></h3><p class="card-desc">Complete hub of 133 real-GPU MiniMax H3 guides covering Three.js 3D camera control, H3-Image 4MP lighting, 6GB-96GB VRAM speed benchmarks, ComfyUI source audits, and zero-drift audio mastering.</p></div></article><article class="card"><div class="card-body"><span class="card-cat">Speed &amp; VRAM Benchmarks</span><h3 class="card-title"><a href="/en/tela-v0411-minimax-h3-speed-6gb-vram/">MiniMax H3 1.85x Faster Local Benchmark: tela v0.4.11 vs ComfyUI (31.6s &amp; 6GB VRAM)</a></h3><p class="card-desc">Same-seed local GPU benchmark comparing ComfyUI 0.46 vs C++20 engine tela v0.4.11 on MiniMax H3 768p stereo video: 31.6s runtime, 58% less VRAM, dynamic LoRA (+3.28s), and 6GB streaming verification.</p></div></article></div></section>
+
+    <footer>
+      <span>Fang Zhiwei · MiniMax H3 Local GPU Lab · Same-Seed Hardware-Verified Benchmarks</span>
+      <span><a href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">X (@superfang119)</a> · <a href="https://github.com/superfang-119" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/feed.xml">RSS</a></span>
+    </footer>
+  </main>
+</body>
+</html>

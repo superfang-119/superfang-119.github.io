@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑 | 方知微 MiniMax H3 本地制片实验室</title>
+  <meta name="description" content="同种子真机对比 ComfyUI 0.46 与纯 C++ 单文件引擎 tela v0.4.11：5 秒 768p 有声片从 58.4 秒降至 31.6 秒，显存从 61.6GB 砍到 25.8GB，6GB 老显卡零崩溃跑通，附 RTX 30/40/50 显卡选型指南。" />
+  <meta name="keywords" content="MiniMax H3 提速, tela ComfyUI 对比, MiniMax H3 6GB 显存, RTX 4090 MiniMax H3, NVFP4 INT4 选型" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://835213.xyz/zh/tela-v0411-minimax-h3-speed-6gb-vram/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://835213.xyz/zh/tela-v0411-minimax-h3-speed-6gb-vram/" />
+  <link rel="alternate" hreflang="en" href="https://835213.xyz/en/tela-v0411-minimax-h3-speed-6gb-vram/" />
+  <link rel="alternate" hreflang="x-default" href="https://835213.xyz/zh/tela-v0411-minimax-h3-speed-6gb-vram/" />
+  <link rel="alternate" type="application/rss+xml" title="MiniMax H3 Lab RSS" href="/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑 | 方知微 MiniMax H3 本地制片实验室" />
+  <meta property="og:description" content="同种子真机对比 ComfyUI 0.46 与纯 C++ 单文件引擎 tela v0.4.11：5 秒 768p 有声片从 58.4 秒降至 31.6 秒，显存从 61.6GB 砍到 25.8GB，6GB 老显卡零崩溃跑通，附 RTX 30/40/50 显卡选型指南。" />
+  <meta property="og:url" content="https://835213.xyz/zh/tela-v0411-minimax-h3-speed-6gb-vram/" />
+  <meta property="og:image" content="https://835213.xyz/assets/tela-v0411-minimax-h3-speed-6gb-vram/cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@superfang119" />
+  <meta name="twitter:title" content="本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑 | 方知微 MiniMax H3 本地制片实验室" />
+  <meta name="twitter:description" content="同种子真机对比 ComfyUI 0.46 与纯 C++ 单文件引擎 tela v0.4.11：5 秒 768p 有声片从 58.4 秒降至 31.6 秒，显存从 61.6GB 砍到 25.8GB，6GB 老显卡零崩溃跑通，附 RTX 30/40/50 显卡选型指南。" />
+  <meta name="twitter:image" content="https://835213.xyz/assets/tela-v0411-minimax-h3-speed-6gb-vram/cover.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑",
+      "description": "同种子真机对比 ComfyUI 0.46 与纯 C++ 单文件引擎 tela v0.4.11：5 秒 768p 有声片从 58.4 秒降至 31.6 秒，显存从 61.6GB 砍到 25.8GB，6GB 老显卡零崩溃跑通，附 RTX 30/40/50 显卡选型指南。",
+      "image": [
+        "https://835213.xyz/assets/tela-v0411-minimax-h3-speed-6gb-vram/cover.png"
+      ],
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-06",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://835213.xyz/zh/tela-v0411-minimax-h3-speed-6gb-vram/",
+      "keywords": "MiniMax H3 提速, tela ComfyUI 对比, MiniMax H3 6GB 显存, RTX 4090 MiniMax H3, NVFP4 INT4 选型",
+      "author": {
+        "@type": "Person",
+        "name": "方知微 (Fang Zhiwei)",
+        "url": "https://x.com/superfang119",
+        "sameAs": [
+          "https://x.com/superfang119",
+          "https://github.com/superfang-119",
+          "https://835213.xyz/"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Fang Zhiwei",
+        "url": "https://835213.xyz/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://835213.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑",
+          "item": "https://835213.xyz/zh/tela-v0411-minimax-h3-speed-6gb-vram/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "RTX 3090 / 4090 跑 tela 应该下载 NVFP4 还是 INT4 版本？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RTX 30/40 系显卡务必下载 11.8 GB 通用 INT4 版（sfumato-ai/MiniMax-H3-INT4），不要下错 12.8 GB 的 RTX 50 系（Blackwell）专属 NVFP4 版。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "用了 tela 还需要保留 ComfyUI 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "两者定位互补：ComfyUI 适合做 3D 线框控镜、复杂多节点实验与插件组合；tela 适合在配方定型后以更低显存和近两倍速度批量出片。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "6GB 显存老显卡真能用 tela 跑 MiniMax H3 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "实测开启 --vram-budget 6gb 流式显存预算锁后，活跃显存工作集可压在 5.33 GB 左右零崩溃出片，适合消费卡离线渲染。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --soft: #F1F5F9;
+  --ink: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --brand: #2563EB;
+  --brand-soft: #EFF6FF;
+  --ok: #059669;
+  --ok-soft: #ECFDF5;
+  --code-bg: #0F172A;
+  --code-ink: #E2E8F0;
+  --r: 16px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-in {
+  max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.brand { font-weight: 800; font-size: 16px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); display: inline-block; }
+.nav { display: flex; gap: 14px; align-items: center; font-size: 13px; font-weight: 600; flex-wrap: wrap; }
+.pill {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+}
+.pill.x { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
+.wrap.article { max-width: 860px; }
+.hero {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 28px; box-shadow: 0 10px 28px rgba(15,23,42,0.05); margin-bottom: 28px;
+}
+.eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 700; color: var(--brand);
+  background: var(--brand-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+h1 { margin: 0 0 12px; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.28; letter-spacing: -0.02em; }
+.lead { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+.meta-row { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.cta-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  padding: 14px 16px; border-radius: 12px; background: var(--brand-soft); border: 1px solid #BFDBFE;
+  margin: 18px 0;
+}
+.btn {
+  display: inline-block; padding: 8px 15px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+}
+.btn.primary { background: var(--brand); color: #FFF; border-color: var(--brand); }
+.btn.dark { background: #0F172A; color: #FFF; border-color: #0F172A; }
+.cover-img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; margin: 16px 0 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 4px 14px rgba(15,23,42,0.03);
+}
+.card img { width: 100%; aspect-ratio: 5/2; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-cat { font-size: 11px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.04em; }
+.card-title { margin: 0; font-size: 17px; line-height: 1.4; }
+.card-title a { color: var(--ink); }
+.card-desc { margin: 0; font-size: 13px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+.sec-h { font-size: 22px; margin: 32px 0 14px; letter-spacing: -0.01em; }
+.toc {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 20px; margin: 18px 0 26px;
+}
+.toc strong { display: block; font-size: 13px; margin-bottom: 8px; color: var(--muted); }
+.toc ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.toc li { margin: 4px 0; }
+.prose {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 28px; box-shadow: 0 4px 18px rgba(15,23,42,0.03);
+}
+.prose h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 14px; border-top: 1px solid var(--border); line-height: 1.35; }
+.prose h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+.prose h3 { font-size: 18px; margin: 24px 0 10px; line-height: 1.4; }
+.prose p { margin: 0 0 14px; font-size: 15.5px; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 22px; font-size: 15px; }
+.prose li { margin: 6px 0; }
+.prose blockquote {
+  margin: 18px 0; padding: 14px 18px; border-left: 4px solid var(--brand);
+  background: var(--soft); border-radius: 0 12px 12px 0;
+}
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.prose pre { background: var(--code-bg); color: var(--code-ink); padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.55; }
+.prose pre code { background: none; padding: 0; color: inherit; }
+.media-fig { margin: 22px 0; }
+.media-fig img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+.media-fig figcaption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+.video-cta {
+  margin: 20px 0; padding: 16px 18px; border-radius: 14px;
+  background: #0F172A; color: #F8FAFC;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.v-badge { font-size: 11px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.05em; }
+.v-title { font-size: 14px; font-weight: 600; color: #E2E8F0; }
+.v-btn { align-self: flex-start; background: #2563EB; color: #FFF; padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+th { background: var(--soft); font-weight: 700; }
+.faq-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 24px; margin-top: 26px; }
+.faq-box h2 { margin: 0 0 12px; font-size: 20px; }
+.faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item h3 { margin: 0 0 6px; font-size: 15.5px; }
+.faq-item p { margin: 0; font-size: 14px; color: var(--muted); }
+.rel-box { margin-top: 28px; }
+.breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+footer {
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+@media (max-width: 640px) {
+  .prose, .hero { padding: 18px; }
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>方知微 MiniMax H3 本地制片实验室</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/">首页</a>
+        <a href="https://835213.xyz/minimax-h3-ugc-kit/">AI UGC Kit</a>
+        <a href="https://835213.xyz/comfyui-minimax-h3-3d-kit/">3D Wireframe Kit</a>
+        <a class="pill" href="/en/tela-v0411-minimax-h3-speed-6gb-vram/">EN</a>
+        <a class="pill x" href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">@superfang119</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap article">
+
+<div class="breadcrumb"><a href="/">首页</a> / 引擎提速与显存 / 2026-12-05</div>
+<header class="hero">
+  <span class="eyebrow">引擎提速与显存</span>
+  <h1>本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑</h1>
+  <p class="lead">同种子真机对比 ComfyUI 0.46 与纯 C++ 单文件引擎 tela v0.4.11：5 秒 768p 有声片从 58.4 秒降至 31.6 秒，显存从 61.6GB 砍到 25.8GB，6GB 老显卡零崩溃跑通，附 RTX 30/40/50 显卡选型指南。</p>
+  <div class="meta-row">
+    <span>作者：方知微 (@superfang119)</span>
+    <span>发布：2026-12-05</span>
+    <span>更新：2026-12-06</span>
+  </div>
+  <div class="cta-bar"><a class="btn dark" href="https://x.com/superfang119/article/2129229532045643851" target="_blank" rel="noopener noreferrer">在 X 查看原长文与 48kHz 视频讨论 →</a><a class="btn primary" href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">关注 @superfang119 获取最新实测</a><a class="btn" href="/en/tela-v0411-minimax-h3-speed-6gb-vram/">Switch to English Summary</a></div>
+  <img class="cover-img" src="/assets/tela-v0411-minimax-h3-speed-6gb-vram/cover.png" alt="本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑" />
+</header>
+<nav class="toc" aria-label="Table of contents"><strong>本文目录</strong><ul><li><a href="#sec-1-comfyui-tela-12">一｜先分清谁管什么：ComfyUI 和 `tela` 怎么分工？（以及 12 小时反转全过程）</a></li><li><a href="#sec-2">二｜肉眼验货：提速两倍多，手会糊吗？声音会断吗？（最怕踩坑的一关）</a></li><li><a href="#sec-3">三｜别下错模型文件：按你的显卡直接对号入座（新手最容易翻车的一步）</a></li><li><a href="#sec-4-12-pr">四｜进阶深挖：12 小时到底动了哪两刀？逐 PR 控变量拆账（纯新手可跳至第六节）</a></li><li><a href="#sec-5">五｜进阶实操：外挂风格插件、计算图开关与我踩过的坑（这段可能比命令更有用）</a></li><li><a href="#sec-6-15">六｜15 秒验收口诀、官方入口与延伸实测</a></li></ul></nav>
+<article class="prose">
+<p>同样的显卡、同样的 MiniMax H3 视频模型，为什么在 ComfyUI 里动不动吃掉 61 GB 显存、干等将近一分钟，换一个单文件开源引擎 <code>tela</code>，<strong>31.6 秒</strong>就能吐出一条带环境雨声的高清短片？</p>
+<p>更反直觉的是，昨天上午我刚测完它的上一版时，它还比 ComfyUI 慢了近 8 秒。</p>
+<p>我把两行异常日志发给核心作者 <code>@FraZuppichini</code>，欧洲那边凌晨四点看完当场拍板，直接让 AI 编程助手重写底层计算核。</p>
+<p>不到 12 小时连发两版。我拿手头这台 96GB 测试机替大家把坑先撞了一遍，同条件重跑耗时直接从 <strong>66.0 秒腰斩到 31.6 秒</strong>，峰值显存还比 ComfyUI 省掉 <strong>58%</strong>，省得大伙在自己电脑上白交电费和下错文件。</p>
+<blockquote><p><strong>30 秒极速抄作业卡（赶时间先拿结论）</strong>：</p>
+<ul><li><strong>RTX 50 系与 Blackwell 新卡</strong>：升到最新 <code>v0.4.11</code>、下 <strong>12.8 GB 专属高速版</strong>并开 4 位注意力，5 秒 768p 有声片压到 <strong>31.6 秒</strong>（速度是 ComfyUI 的 <strong>1.85 倍</strong>，显存省一半）。</li><li><strong>RTX 30 / 40 系主流显卡（12G–24G）</strong>：下 <strong>11.8 GB 通用压缩版</strong>直接全驻运行，彻底甩掉 Python 和连线；<strong>千万别下错 50 系专属版</strong>。</li><li><strong>6G–8G 小显存 / 老游戏本</strong>：同样选通用压缩版并开显存预算限制，能零崩溃流式跑通，适合离线挂机出片。</li><li><strong>Apple Silicon Mac 与 A 卡</strong>：别白折腾，<code>tela</code> 仅支持 N 卡；Mac 转纯原生 <code>Phosphene</code>，A 卡留守 ComfyUI。</li></ul></blockquote>
+<p>先说清楚阅读路线：前三个章节不堆英文参数和晦涩缩写，纯新手顺着读完就能拿齐工具分工、画质验货和显卡选型。</p>
+<p>第四、五节专门拆给开发者和同行的逐 PR 内核账单、动态外挂 LoRA、排查乌龙以及生产级常驻命令，<strong>直接跳过完全不影响使用</strong>。</p>
+<p>说实在的，昨天我还在旧版实测里吐槽它“省下显存却赔进速度”，真没想到不到半天就得自己推翻自己（做实测最怕上午刚下完定论，晚上作者连夜就把瓶颈给削平了）。</p>
+<h2 id="sec-1-comfyui-tela-12">一｜先分清谁管什么：ComfyUI 和 <code>tela</code> 怎么分工？（以及 12 小时反转全过程）</h2>
+<p>很多刚接触本地视频的朋友看到这，第一反应是问“是不是可以卸载 ComfyUI 了”。先把分工立稳，免得走弯路。</p>
+<p><strong>ComfyUI 是你的实验台</strong>，擅长多节点连线、3D 控镜和各种新插件魔改；<strong><code>tela</code> 是纯 C++ 写死的裸金属发片机</strong>，把整套推理压进一个独立程序，专干“配方定型以后的低显存、高吞吐出片”。</p>
+<blockquote><p>显存大小决定你能不能上桌；推理引擎的底层效率，才决定本地视频究竟是折腾一下午的玩具，还是半分钟吐片的日常工具。</p></blockquote>
+<p>下面所有对比，我都死锁同一支实拍样片贯穿到底——<strong>雨夜东京街头，黑衣武士缓慢拔刀</strong>（768p 高清、5.17 秒、自带 32kHz 立体声雨声与金属摩擦声、8 步标准精细画质，同一粒随机种子一字不改）。</p>
+<p>昨天跑 <code>v0.4.2</code> 时，我盯着结果直打问号。完全一样的条件，ComfyUI 0.46 热跑要 <strong>58.4 秒</strong>，峰值显存飙到 <strong>61.6 GB</strong>；<code>tela v0.4.2</code> 开新卡专属 4 位模式，常驻显存虽然压到了 <strong>12.9 GB</strong>，端到端总耗时却拖到 <strong>66.0 秒</strong>，省了显存反慢 8 秒。</p>
+<p>扒开原始日志才反应过来不对劲：同样限制 6GB 显存预算，给老卡用的通用压缩版算画面只要 <strong>39.8 秒</strong>，反把给新卡特供的专属版（<strong>63.1 秒</strong>）甩开二十多秒。</p>
+<p>今天上午 11 点多，我把这两行反常数据贴给了作者。当时欧洲刚凌晨四点，他一眼认出专属路径漏掉了关键底层优化，当场交给 AI 编程助手重写计算核。</p>
+<p>我原以为怎么也得等到下周，结果傍晚一刷仓库，<code>v0.4.10</code> 和 <code>v0.4.11</code> 已经接连上线。</p>
+<p>同一支雨夜武士重跑一遍，成绩彻底翻盘：纯画图从 61.0 秒掉到 <strong>27.6 秒</strong>，算上文本编码和视频解码整片出炉只要 <strong>31.6 秒</strong>，峰值显存仅 <strong>25.8 GB</strong>（常驻 12.9 GB）。</p>
+<p>注意这是 8 步标准精细画质的成绩——它单靠底层推理工程，生生追进了 ComfyUI 跑 4 步极速蒸馏版（30.45 秒）的速度区。</p>
+<figure class="media-fig"><img src="/assets/tela-v0411-minimax-h3-speed-6gb-vram/tela_v0411_blackwell_fp4_card_clean.png" alt="tela v0.4.2到v0.4.11与ComfyUI同条件全景对比卡" loading="lazy" /><figcaption>tela v0.4.2到v0.4.11与ComfyUI同条件全景对比卡</figcaption></figure>
+<blockquote><p><strong>直接抄分工口诀</strong>：调复杂运镜、叠 3D 线框引导或接第三方新节点，留在 ComfyUI；配方定型想省显存批量出片，或者受够了 Python 依赖报错，直接切 <code>tela</code> 干活。</p></blockquote>
+<p>不过先把边界说在前头：<code>tela</code> 走极简单文件路线，做不了 ComfyUI 里花样百出的自定义连线和半路插魔改节点，把它当“主力发片引擎”最顺手，别指望它一把替代整个实验台。</p>
+<div class="video-cta"><span class="v-badge">48kHz 原声实拍演示</span><div class="v-title">12小时反转实拍：tela v0.4.2 66.0s 对比 v0.4.11 31.6s 原声演示</div><a class="v-btn" href="https://x.com/superfang119/article/2129229532045643851" target="_blank" rel="noopener noreferrer">在 X 原帖观看 48kHz 原声对比视频 →</a></div>
+<p><em>实验室原始备案：NVIDIA RTX PRO 6000 Blackwell（<code>sm_120</code>, 96GB）全驻 50/50 块无显存上限，同口径 <code>1344×768 / 124f (5.17s) / 32kHz stereo / 8-Step Turbo (Euler, shift=6/3) / Spark fidelity (top-k 20%, 2 dense steps)</code>；ComfyUI 0.46 BF16+SolAttn 稳态 <code>58.44s</code> wall（<code>56.96s</code> exec，峰值 <code>61.55 GiB</code>；4 步 <code>pi-H3</code> 稳态 <code>30.45s</code> / <code>59.89 GiB</code>）；<code>tela v0.4.2 nvfp4</code> 稳态 <code>DiT 60.96s / Total 65.99s / wall 66.62s</code>；<code>tela v0.4.11 nvfp4+attn=fp4</code> 稳态 <code>DiT 27.64s / Total 31.59s / wall 32.24s / Peak 25.76 GiB / Resident 12.9 GB</code>。</em></p>
+<h2 id="sec-2">二｜肉眼验货：提速两倍多，手会糊吗？声音会断吗？（最怕踩坑的一关）</h2>
+<p>跑分翻倍最怕一种结果：秒表看着漂亮，视频点开一看手指糊成一团、金属边缘起彩边、最后半秒突然哑掉。</p>
+<p>我继续拿同一支雨夜武士拔刀，把旧版、新版标准 8 位注意力、新版最快 4 位注意力以及外挂打斗风格插件四个版本拉到同一帧（第 62 帧，刚好是右手握紧刀柄、刀刃出鞘反光的瞬间），专盯 AI 视频最容易穿帮的四处局部放大验货：</p>
+<ul><li><strong>握刀五指与刀柄编织绳</strong>：五指骨节清楚，刀柄上的菱形编织纹一根根分得开，没有多指或粘连涂抹。</li><li><strong>刀刃冷光与斜落雨丝</strong>：高反光金属边缘过渡干脆，没有低精度常见的彩虹锯齿，斜落雨滴保持细锐线条。</li><li><strong>暗夜灯笼与湿石板反光</strong>：背景暖黄光晕过渡自然，暗处没结成死黑块，也没出现异常溢色。</li><li><strong>32kHz 原生声画同步</strong>：戴耳机盲听全组输出，雨点落地的环境底噪和刀出鞘的金属摩擦声严丝合缝，直到最后 1 秒都没断音破音。</li></ul>
+<figure class="media-fig"><img src="/assets/tela-v0411-minimax-h3-speed-6gb-vram/03_frame62_2x_crop_compare.jpg" alt="同种子第62帧四路原图与2.4倍局部微距画质验货对比" loading="lazy" /><figcaption>同种子第62帧四路原图与2.4倍局部微距画质验货对比</figcaption></figure>
+<p>按我的实测习惯，边界必须摊开说实话：新版最快的 4 位注意力和标准 8 位注意力<strong>并非逐像素完全重合</strong>。</p>
+<p>放进程序逐像素做差，两者在极细微的光影边缘和少数雨滴落点上有轻微偏移——好比同一张构图稿重新细描了一遍。正常速度播放肉眼几乎分不出画质落差，放大到像素级数点才能看出差别。</p>
+<div class="video-cta"><span class="v-badge">48kHz 原声实拍演示</span><div class="v-title">标准8位注意力与最快4位注意力同屏原声盲测视频</div><a class="v-btn" href="https://x.com/superfang119/article/2129229532045643851" target="_blank" rel="noopener noreferrer">在 X 原帖观看 48kHz 原声对比视频 →</a></div>
+<blockquote><p><strong>画质与速度直接抄选型</strong>：日常批量抽卡、创意验证和常规短片，直接开最快 4 位注意力最划算；商业精修终稿极度较真像素还原时，退回默认 8 位注意力，每条也就多等 2 秒。</p></blockquote>
+<p>有一点要留神：因为 4 位注意力会带来极细微的像素级重绘偏移，做“只改提示词里一个字、要求画面其他区域纹丝不动”的精密对照实验时，别把两种精度混在同一组里比。</p>
+<p><em>实验室原始备案：同种子第 62 帧逐像素比对，<code>v0.4.11 attn=fp4</code> vs <code>attn=fp8</code> <code>PSNR = 20.14 dB</code>（对比 <code>v0.4.2 nvfp4</code> 为 <code>18.06 dB</code>）；全组经 <code>ffprobe</code> 与 <code>volumedetect</code> 核验均为 <code>1344×768 / 124f / 5.167s / 32kHz stereo</code>，均值响度 <code>-33.8 dB ~ -39.1 dB</code>，音画同步差 <code>&lt;= 0.33ms</code>。</em></p>
+<h2 id="sec-3">三｜别下错模型文件：按你的显卡直接对号入座（新手最容易翻车的一步）</h2>
+<p>很多新手跑不通本地开源工具，九成死在第一步把模型文件下串了——把专给 50 系新卡准备的高速包塞进 30/40 系老卡，轻则直接报错，重则白等半天。</p>
+<p>照着你电脑里的实际显卡分 4 档选就行：</p>
+<blockquote><p><strong>按你的显卡显存直接抄作业（防下错对照表）</strong>：</p>
+<ul><li><strong>6G–8G 小显存 / 老游戏本（如 RTX 3050、4060 笔记本）</strong>：选 <strong>11.8 GB 通用压缩版（INT4）</strong>，启动时加上显存预算限制。实测 6GB 预算下活跃显存可压到 <strong>5.33 GB</strong> 零崩溃跑通，适合睡前离线挂机出片。</li><li><strong>12G–24G 主流消费卡（如 RTX 3060、3090、4090）</strong>：最稳妥的消费级主力档。同样选 <strong>11.8 GB 通用压缩版（INT4）</strong>，显存够大直接全驻运行、不用加预算限制；<strong>千万别下 12.8 GB 的 50 系专属版</strong>，旧架构硬件没有对应的 4 位高速计算指令。</li><li><strong>RTX 50 系 / Blackwell 新卡（如 5070 Ti、5080、5090、PRO 6000）</strong>：升到 <strong><code>v0.4.11</code></strong>，选 <strong>12.8 GB 专属高速版（NVFP4）</strong> 并开 4 位注意力，吃满这次 <strong>2.21 倍</strong>提速。</li><li><strong>Apple Silicon Mac / AMD 显卡 / 老款 RTX 20 系</strong>：直接省掉折腾时间——<code>tela</code> 硬卡 NVIDIA 30/40/50 系和 CUDA 12.8+ 驱动，以上平台跑不了。Mac 用户换纯原生 MLX 桌面端 <code>Phosphene</code>，A 卡用户继续稳守 ComfyUI。</li></ul></blockquote>
+<p>这里得给小显存朋友提个醒：我手里 6GB 预算模式的“零崩溃 + 5.33 GB 活跃显存”，是在 96GB 大卡上加预算锁模拟测出来的。物理 6G/8G 笔记本要反复走系统内存和主板总线倒腾权重，单条实际耗时肯定长得多，别指望轻薄本也能 30 秒吐片。</p>
+<figure class="media-fig"><img src="/assets/tela-v0411-minimax-h3-speed-6gb-vram/05_gpu_tier_bento_4x5_light.png" alt="按显卡显存对号入座与生产避坑4比5速查一图流" loading="lazy" /><figcaption>按显卡显存对号入座与生产避坑4比5速查一图流</figcaption></figure>
+<p><em>实验室原始备案：<code>tela v0.4.2</code> <code>--vram-budget 6gb</code> + <code>INT4/W4A8</code>（<code>2×73f</code>, <code>37/50 blocks streamed</code>）零 OOM，活跃 DiT 工作集 <code>5.33 GiB</code>（<code>2.54G</code> 常驻 + <code>2.41G</code> Arena + <code>0.38G</code> Ring），纯 DiT <code>39.8s</code> / Render <code>72.3s</code>（96GB 宿主卡外部 <code>nvidia-smi</code> 增量 <code>10.9–13.5 GiB</code>）；官方双权重库分别为 Hugging Face <code>MiniMax-H3-INT4</code>（11.8GB）与 <code>MiniMax-H3-NVFP4</code>（12.8GB）。</em></p>
+<blockquote><p><strong>进阶深水区路标（纯新手可直跳第六节）</strong>： 读到这里，新版快了多少、画质稳不稳、自己电脑该下哪套文件，日常上手需要的答案你已经全部拿齐。 下面的<strong>第四、五节</strong>专门拆给同行和开发者看——包括逐 PR 单变量消融、外挂 LoRA 实测与排查乌龙、计算图开关遥测以及生产级常驻命令；<strong>不关心底层细节，直接滑到第六节拿官方入口和 15 秒验收口诀就行，完全不影响使用。</strong></p></blockquote>
+<h2 id="sec-4-12-pr">四｜进阶深挖：12 小时到底动了哪两刀？逐 PR 控变量拆账（纯新手可跳至第六节）</h2>
+<p>为了分清 <code>60.96s → 27.64s</code> 这 <strong>33.32 秒</strong>纯 DiT 提速各自来自哪次改动，我在 RTX PRO 6000 Blackwell（<code>sm_120</code>, 96GB）上锁死全部变量跑了单变量消融。</p>
+<p>统一口径：全驻 50/50 块无 <code>--vram-budget</code>、8 步 Turbo + Spark 稀疏注意力 + INT8 Video VAE，把 <code>v0.4.2</code>、<code>v0.4.11 + attn=fp8</code>、<code>v0.4.11 + attn=fp4</code> 与 <code>w4a8 + attn=fp4</code> 拉进同一把尺子。</p>
+<p><strong>第一刀：PR #51（<code>v0.4.10</code>，占 93.8% 功劳，单刀砍掉 <code>31.27 秒</code>）</strong></p>
+<p>昨天在 <code>v0.4.2</code> 上同样全驻 50/50 块，为什么 <code>dit=nvfp4</code>（<code>60.96s</code>）反被 <code>dit=nvfp4a8</code>（<code>46.75s</code>）和 <code>dit=w4a8</code>（<code>39.30s</code>）按着打？</p>
+<p>根因其实挺直白：旧版 <code>nvfp4.base</code> 计算核没做寄存器级访存与计算重叠，搬数据和算数字乘法互相干等，外加缺少新架构融合的 <code>quant_norm</code> 与 <code>:branch</code> DualSwiGLU。</p>
+<p>PR #51（<code>1c648a3f</code>）把 <code>sm_120</code> 的 NVFP4 GEMM 重写成寄存器流水线核，算力效率直接逼近 93.5% cuBLASLt 理论上限。</p>
+<p>控制 <code>--quant attn=fp8</code> 纹丝不动，只把引擎从 <code>v0.4.2</code> 换成 <code>v0.4.11</code>，纯 DiT 立刻从 <strong>60.96 秒砸到 29.69 秒</strong>（总耗时 65.99s → 33.64s）。单靠这一个 PR 就拿下 <strong>2.05 倍</strong>提速，反超 <code>w4a8</code> 近 10 秒。</p>
+<p><strong>第二刀：PR #52（<code>v0.4.11</code>，再省 <code>2.05 秒</code> / <code>-6.9%</code>）</strong></p>
+<p>高分辨率视频 DiT 序列极长，就算开了 Spark 稀疏注意力（前 2 步 Dense + 后 6 步 top-k 20%），前后帧注意力依然占着不小开销。</p>
+<p>PR #52（<code>e6ef535f</code>）同时给稠密步和稀疏步补齐了 <code>sm_120/sm_121</code> 微缩放 NVFP4 注意力核（<code>--quant attn=fp4</code>），把注意力算子从 8 位再压到微缩放 4 位。</p>
+<p>切到 <code>attn=fp4</code> 后，稳态纯 DiT 再掉到 <strong>27.64 秒</strong>（总耗时 <strong>31.59 秒</strong>，峰值显存 <strong>25.8 GB</strong>），对比昨天旧版纯 DiT 暴快 <strong>2.21 倍（-54.7%）</strong>。</p>
+<p>同期横向复测老对手 <code>w4a8 + attn=fp4</code>，录得 <strong>37.74 秒 DiT / 41.83 秒总耗时</strong>（Peak 20.2 GB）。至此 <code>nvfp4</code> 以 <strong>10.1 秒（1.37 倍）</strong> 优势重新坐稳 Blackwell 速度王座。</p>
+<figure class="media-fig"><img src="/assets/tela-v0411-minimax-h3-speed-6gb-vram/06_speedup_waterfall_light.png" alt="12小时两刀逐PR控变量提速拆解瀑布图" loading="lazy" /><figcaption>12小时两刀逐PR控变量提速拆解瀑布图</figcaption></figure>
+<blockquote><p><strong>内核升级速记</strong>： Blackwell 新卡提速的 93.8% 来自 <strong>PR #51 的 NVFP4 流水线 GEMM 重写</strong>，剩余 6.2% 来自 <strong>PR #52 的 <code>attn=fp4</code> 微缩放注意力</strong>。 哪怕商业项目为了锁像素精度不开 <code>attn=fp4</code>，单升引擎就已经吃下 <strong>2.05×</strong> 的大头红利。</p></blockquote>
+<p>老卡用户别白激动：这两刀全部精准吃在 <code>sm_120/sm_121</code>（RTX 50 系与 Blackwell 工作站）的硬件原生 FP4 指令上；30/40 系显卡走 <code>w4a8</code> 路线时，升级 <code>v0.4.11</code> 速度变化很小，别指望老卡同样翻倍。</p>
+<p><em>实验室原始备案：全驻 50/50 块单变量稳态账单——<code>v0.4.2 dit=nvfp4/attn=fp8</code> <code>DiT 60.96s / Total 65.99s</code>；<code>v0.4.2 dit=nvfp4a8/attn=fp8</code> <code>DiT 46.75s / Total 49.65s</code>；<code>v0.4.2 dit=w4a8/attn=fp8</code> <code>DiT 39.30s / Total 42.22s</code>；<code>v0.4.11 dit=nvfp4/attn=fp8 (cg=on)</code> <code>DiT 29.69s / Total 33.64s / wall 34.34s / Peak 25.84 GiB</code>；<code>v0.4.11 dit=nvfp4/attn=fp4 (cg=off)</code> Pass 2 <code>DiT 27.64s / Total 31.59s / wall 32.24s / Peak 25.76 GiB</code>（Pass 3 <code>28.00s / 32.03s / wall 32.82s</code>）；<code>v0.4.11 dit=w4a8/attn=fp4 (cg=on)</code> <code>DiT 37.74s / Total 41.83s / wall 42.56s / Peak 20.17 GiB</code>。</em></p>
+<h2 id="sec-5">五｜进阶实操：外挂风格插件、计算图开关与我踩过的坑（这段可能比命令更有用）</h2>
+<p>把生产部署最常撞上的两个进阶开关实测、一次让我差点闹笑话的排查乌龙，以及直接能复制的常驻服务命令一次交齐。</p>
+<p><strong>1. <code>:branch</code> 实时外挂 LoRA 实测（附一次后台抢卡返工现场）</strong></p>
+<p>量化引擎以前最折腾人的事，是每换一套画风 LoRA 就得把权重重新融合烤进十几 GB 的基础文件里。PR #51 顺带补全了 Blackwell 下的 <code>:branch</code> 动态分支路径——运行时直接外挂上去，用完即拆，不改原模型。</p>
+<p>我往雨夜武士上挂了一个 208 对因子的打斗风格插件（<code>H3_Combat_V2.safetensors:0.8:branch</code>，显存只多占 <strong>147.9 MiB</strong>）。</p>
+<p>在无争抢的纯净第一轮（含 <code>0.59s</code> 编码），实测录得 <strong>DiT 30.98 秒 / 总耗时 35.85 秒</strong>（Peak 22.8 GiB）；对比同条件无 LoRA 首轮（<code>27.70s DiT / 32.50s Total</code>），<strong>真实开销只有 <code>+3.28 秒</code>（+11.8%）和 <code>+148 MB</code> 显存</strong>，零报错且画风切换利落。</p>
+<p>顺手交代一个让我差点发乌龙帖的现场：测到 Pass 2/3 时，耗时突然飙到 <code>51.5s</code> 和 <code>70.9s</code>，峰值显存蹿上 <code>71.2 GiB</code>，我盯着日志一度以为新 <code>:branch</code> 路径存在严重显存泄漏。</p>
+<p>打开进程表一查差点笑出声——后台另一套 ComfyUI 自动评测任务刚好在那一分钟准点拉起抢显卡。清掉干扰回核纯净首轮才算查清真相。跑任何本地基准前，一定先确认后台没有其他推理进程占卡，少交冤枉学费。</p>
+<div class="video-cta"><span class="v-badge">48kHz 原声实拍演示</span><div class="v-title">原版裸跑与动态外挂branch打斗LoRA同屏原声对比视频</div><a class="v-btn" href="https://x.com/superfang119/article/2129229532045643851" target="_blank" rel="noopener noreferrer">在 X 原帖观看 48kHz 原声对比视频 →</a></div>
+<p><strong>2. <code>--cuda-graph on</code> 配 <code>--spark on</code> 别白折腾</strong></p>
+<p>同条件把 <code>--cuda-graph</code> 设为 <code>off</code> 和 <code>on</code> 对跑 <code>nvfp4 + attn=fp4</code>：关掉时稳态 <strong>31.59 秒</strong>，打开后反而是 <strong>31.83 秒</strong>（Pass 3 甚至略慢到 33.16 秒）。</p>
+<p>把两段视频同种子第 62 帧拿来做逐像素比对，结果完全一致（<code>PSNR = 99.99 dB</code>，比特级等价）。</p>
+<p>扒开 <code>[tela:perf]</code> 日志秒懂原因：<code>CUDA Graph</code> 是提前录好的固定加速路线，可一旦开着会动态筛选重点区域的 <code>--spark on</code>，静态计算图只命中局部静态段（<code>partial=spark_reblock</code>），省下的 CPU 调度收益几乎被抵消，还徒增冷启动时间。</p>
+<p><strong>结论很干脆：只要开着 <code>--spark on</code>，直接锁死 <code>--cuda-graph off</code> 最稳。</strong></p>
+<figure class="media-fig"><img src="/assets/tela-v0411-minimax-h3-speed-6gb-vram/07_lora_branch_and_win_gotchas.png" alt="动态外挂branch LoRA实拍对照与Windows三坑避雷清单" loading="lazy" /><figcaption>动态外挂branch LoRA实拍对照与Windows三坑避雷清单</figcaption></figure>
+<p><strong>3. 生产级 <code>tela serve</code> 常驻命令（直接复制，替换方括号文件名即可）</strong></p>
+<p>连续出片强烈建议直接启 <code>tela serve</code> 常驻服务，权重和文本编码器只加载一次，后续请求直接复用缓存，免去每次几十秒冷启动。</p>
+<p><strong>① RTX 50 系 / Blackwell 新卡极速版</strong>：</p>
+<blockquote><p><code>tela serve --checkpoint [你的NVFP4权重文件.safetensors] --quant dit=nvfp4 --quant attn=fp4 --quant vae-video-dec=int8 --spark on --cuda-graph off --lora none --sampler euler --cfg 1.0 --shift 6/3</code></p></blockquote>
+<p><strong>② RTX 30 / 40 系消费卡通用版（6G–8G 小显存末尾追加 <code>--vram-budget 6gb</code>）</strong>：</p>
+<blockquote><p><code>tela serve --checkpoint [你的INT4通用权重文件.safetensors] --quant dit=w4a8 --quant vae-video-dec=int8 --spark on --lora none --sampler euler --cfg 1.0 --shift 6/3</code></p></blockquote>
+<p>照抄这两条命令前，先把 Windows 暗坑和商用边界看清（省两小时排查）：</p>
+<p>第一，Windows 下传 <code>--lora</code> <strong>千万不要写带盘符冒号的绝对路径</strong>。冒号会被解析器截断误判成倍率直接报错，把文件放进模型目录的 <code>loras</code> 子文件夹后，只传相对文件名（如 <code>H3_Combat_V2.safetensors:0.8:branch</code>）立刻跑通。</p>
+<p>第二，哪怕只跑纯文生视频，启动体检也会校验完整视频编解码权重；按官方清单补齐，或同盘给自带无损编码头的编解码权重做硬链接即可零下载过检。</p>
+<p>第三，商用交付前务必核对双层协议——引擎本身采用 <code>Sfumato Source-Available v1.0</code>（个人、学术及年营收与融资均低于 100 万美元的小团队免费，超线商用须另购商业授权），底模仍遵循 MiniMax H3 社区许可。</p>
+<p><em>实验室原始备案：<code>:branch LoRA</code>（<code>H3_Combat_V2.safetensors:0.8:branch</code>, <code>208 factor pairs</code>, <code>+147.9 MiB VRAM</code>, <code>swiglu_quant=OFF(branch_lora)</code>）纯净 Pass 1（含 <code>0.59s</code> 编码）录得 <code>DiT 30.98s / Total 35.85s / wall 36.66s / Peak 22.77 GiB</code>（对比无 LoRA 同条件 Pass 1 <code>27.70s DiT / 32.50s Total</code> 开销 <code>+3.28s</code> / <code>+11.8%</code>）；<code>CUDA Graph</code> 对比：<code>cg=on</code> 稳态 <code>DiT 27.84s / Total 31.83s / wall 32.78s / Peak 21.89 GiB</code>（Pass 3 <code>29.00s / 33.16s</code>），日志报 <code>cuda_graph=ON(replays=1,partial=spark_reblock)</code>，与 <code>cg=off</code> 第 62 帧比对 <code>PSNR = 99.99 dB</code>。</em></p>
+<h2 id="sec-6-15">六｜15 秒验收口诀、官方入口与延伸实测</h2>
+<p>装好新版跑出第一条片子后，别光盯着秒表，花 15 秒走完这两步最实在的体感质检：</p>
+<ol><li><strong>先缩成手机大小默看一遍</strong>：盯着人物五指、高反光边缘和大幅转身，确认没有糊块粘连或半透明重影；</li><li><strong>再戴耳机听完最后 1 秒</strong>：确认雨声、脚步声或金属撞击声与画面咬合准确，尾段没有突然断音。</li></ol>
+<p>这篇收录进我的实测专栏 <strong>《96G 替你排雷，消费卡直接抄》</strong>。新版单文件程序与发布说明直达：<a href="https://github.com/sfumato-ai/tela" target="_blank" rel="noopener noreferrer">sfumato-ai/tela（GitHub 官方仓库）</a>（两套不同显卡对应的模型权重直链我顺手整理在评论区一楼，防下错按卡直点即可）。</p>
+<blockquote><p><strong>往期相关真机实测延伸阅读</strong>：</p>
+<ul><li>全栈入门与分档导航：<a href="https://x.com/superfang119/article/2128326015323931056" target="_blank" rel="noopener noreferrer">MiniMax H3 工业制片全栈 133 篇真机实作总索引</a>（覆盖 8G–96G 显存路线、Mac 原生跑法与 ComfyUI 排雷）</li><li>4 步极速蒸馏实测：<a href="https://x.com/superfang119/article/2126537623691018627" target="_blank" rel="noopener noreferrer">pi-H3 显存峰值与三大 H3 提速方案真机横评</a></li><li>3D 物理控镜边界：<a href="https://x.com/superfang119/article/2127594327048409094" target="_blank" rel="noopener noreferrer">Three.js × MiniMax H3 48 项极限压测全指南</a></li></ul></blockquote>
+<p>还有一块真实数据我手里单靠 96GB 大卡模拟测不准：加预算限制已经验证 6GB 档能零崩溃跑通、活跃显存稳压在 5.33 GB，但<strong>物理 6GB / 8GB 消费级笔记本走真实 PCIe 换页到底要跑多少秒</strong>，目前还缺一组消费卡真机耗时基线。</p>
+<p>如果后面有朋友在 3050、4060 或 5070 Ti 上实跑完 <code>v0.4.11</code>，那组真实秒数正好能把这张全档速查表最后一块拼图补齐。</p>
+</article>
+<section class="faq-box"><h2>常见实操问答（FAQ）</h2><div class="faq-item"><h3>RTX 3090 / 4090 跑 tela 应该下载 NVFP4 还是 INT4 版本？</h3><p>RTX 30/40 系显卡务必下载 11.8 GB 通用 INT4 版（sfumato-ai/MiniMax-H3-INT4），不要下错 12.8 GB 的 RTX 50 系（Blackwell）专属 NVFP4 版。</p></div><div class="faq-item"><h3>用了 tela 还需要保留 ComfyUI 吗？</h3><p>两者定位互补：ComfyUI 适合做 3D 线框控镜、复杂多节点实验与插件组合；tela 适合在配方定型后以更低显存和近两倍速度批量出片。</p></div><div class="faq-item"><h3>6GB 显存老显卡真能用 tela 跑 MiniMax H3 吗？</h3><p>实测开启 --vram-budget 6gb 流式显存预算锁后，活跃显存工作集可压在 5.33 GB 左右零崩溃出片，适合消费卡离线渲染。</p></div></section>
+<div class="cta-bar" style="margin-top:26px;">
+  <span><strong>想看完整视频例证、一楼源码链接或参与评论区实战交流？</strong></span>
+  <a class="btn dark" href="https://x.com/superfang119/status/2129229532045643851" target="_blank" rel="noopener noreferrer">前往 X 原帖参与讨论 →</a>
+</div>
+<section class="rel-box"><h2 class="sec-h">延伸阅读与同系列实测</h2><div class="grid"><article class="card"><div class="card-body"><span class="card-cat">全栈总索引</span><h3 class="card-title"><a href="/zh/minimax-h3-master-index-153/">MiniMax H3 本地实战 153 篇总索引：6G 老卡到 Mac 都能跑，98 秒出 1080p 与 30 秒长镜指南</a></h3><p class="card-desc">收录 153 篇本地硬件实测验证的 MiniMax H3 全链路指南与实拍演示，覆盖 6G/8G/12G/16G/Mac/24G+ 六档配置直出耗时、tela 零 VAE 98.4 秒 1080p、Three.js 与 Blender 3D 控镜、30 秒零回弹长镜、免 LoRA 换人与 0.0ms 后期特效。</p></div></article><article class="card"><div class="card-body"><span class="card-cat">全栈总索引</span><h3 class="card-title"><a href="/zh/minimax-h3-master-index-133/">MiniMax H3 工业制片全栈圣经：133 篇本地真机实作总索引（3D 控镜 / 4MP 生图 / 显存提速 / 特效库）</a></h3><p class="card-desc">收录 133 篇本地显卡真机验证的 MiniMax H3 实作长文与视频演示，覆盖 Three.js 3D 控镜、H3-Image 4MP 布光、8G–96G 显卡提速、ComfyUI 源码排雷、多硬切短剧与 0.0ms 音画同步。</p></div></article><article class="card"><div class="card-body"><span class="card-cat">多参考 Ref2VA 提速</span><h3 class="card-title"><a href="/zh/tela-v0421-codecopsd-ref2va-13-benchmarks/">MiniMax H3 多参考生视频（Ref2VA）从 5 分钟砍到 40 秒：tela v0.4.21 与 CodecOPSD 13 组实测</a></h3><p class="card-desc">13 组同种子控制变量对比 ComfyUI 0.47、CodecOPSD 与 tela v0.4.21：768p 多参考视频从 318.4 秒降至 40.2–86.7 秒，12GB 显卡 60 秒稳跑，附纯缓存掉道具与裸剪丢表情避坑实录。</p></div></article></div></section>
+
+    <footer>
+      <span>方知微 MiniMax H3 本地制片实验室 · 全部数据源自真机同种子实测</span>
+      <span><a href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">X (@superfang119)</a> · <a href="https://github.com/superfang-119" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/feed.xml">RSS</a></span>
+    </footer>
+  </main>
+</body>
+</html>

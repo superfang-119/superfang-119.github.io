@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方知微 MiniMax H3 本地制片实验室 — 100% 本地开源显卡实测 · ComfyUI / tela / Three.js / H3-Image 真机基准与排雷手册</title>
+  <meta name="description" content="100% 本地开源显卡实测 · ComfyUI / tela / Three.js / H3-Image 真机基准与排雷手册" />
+  <meta name="keywords" content="MiniMax H3, MiniMax H3 教程, ComfyUI MiniMax H3, tela 实测, Three.js 控镜, 本地 AI 视频" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://835213.xyz/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://835213.xyz/" />
+  <link rel="alternate" hreflang="en" href="https://835213.xyz/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://835213.xyz/" />
+  <link rel="alternate" type="application/rss+xml" title="MiniMax H3 Lab RSS" href="/feed.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="方知微 MiniMax H3 本地制片实验室 — 100% 本地开源显卡实测 · ComfyUI / tela / Three.js / H3-Image 真机基准与排雷手册" />
+  <meta property="og:description" content="100% 本地开源显卡实测 · ComfyUI / tela / Three.js / H3-Image 真机基准与排雷手册" />
+  <meta property="og:url" content="https://835213.xyz/" />
+  <meta property="og:image" content="https://835213.xyz/assets/minimax-h3-master-index-153/cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@superfang119" />
+  <meta name="twitter:title" content="方知微 MiniMax H3 本地制片实验室 — 100% 本地开源显卡实测 · ComfyUI / tela / Three.js / H3-Image 真机基准与排雷手册" />
+  <meta name="twitter:description" content="100% 本地开源显卡实测 · ComfyUI / tela / Three.js / H3-Image 真机基准与排雷手册" />
+  <meta name="twitter:image" content="https://835213.xyz/assets/minimax-h3-master-index-153/cover.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "方知微 MiniMax H3 本地制片实验室",
+      "url": "https://835213.xyz/",
+      "inLanguage": "zh-CN",
+      "description": "100% 本地开源显卡实测 · ComfyUI / tela / Three.js / H3-Image 真机基准与排雷手册"
+    },
+    {
+      "@type": "Person",
+      "name": "方知微 (Fang Zhiwei)",
+      "url": "https://x.com/superfang119",
+      "sameAs": [
+        "https://x.com/superfang119",
+        "https://github.com/superfang-119",
+        "https://835213.xyz/"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MiniMax H3 本地实战 153 篇总索引：6G 老卡到 Mac 都能跑，98 秒出 1080p 与 30 秒长镜指南",
+          "url": "https://835213.xyz/zh/minimax-h3-master-index-153/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MiniMax H3 工业制片全栈圣经：133 篇本地真机实作总索引（3D 控镜 / 4MP 生图 / 显存提速 / 特效库）",
+          "url": "https://835213.xyz/zh/minimax-h3-master-index-133/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑",
+          "url": "https://835213.xyz/zh/tela-v0411-minimax-h3-speed-6gb-vram/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MiniMax H3 多参考生视频（Ref2VA）从 5 分钟砍到 40 秒：tela v0.4.21 与 CodecOPSD 13 组实测",
+          "url": "https://835213.xyz/zh/tela-v0421-codecopsd-ref2va-13-benchmarks/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Three.js 控制 MiniMax H3 48 组边界实测（185 条视频）：线框去灰雾、24fps 锁音高与 5 人不串脸",
+          "url": "https://835213.xyz/zh/threejs-minimax-h3-48-camera-control-lab/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --soft: #F1F5F9;
+  --ink: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --brand: #2563EB;
+  --brand-soft: #EFF6FF;
+  --ok: #059669;
+  --ok-soft: #ECFDF5;
+  --code-bg: #0F172A;
+  --code-ink: #E2E8F0;
+  --r: 16px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-in {
+  max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.brand { font-weight: 800; font-size: 16px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); display: inline-block; }
+.nav { display: flex; gap: 14px; align-items: center; font-size: 13px; font-weight: 600; flex-wrap: wrap; }
+.pill {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+}
+.pill.x { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
+.wrap.article { max-width: 860px; }
+.hero {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 28px; box-shadow: 0 10px 28px rgba(15,23,42,0.05); margin-bottom: 28px;
+}
+.eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 700; color: var(--brand);
+  background: var(--brand-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+h1 { margin: 0 0 12px; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.28; letter-spacing: -0.02em; }
+.lead { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+.meta-row { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.cta-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  padding: 14px 16px; border-radius: 12px; background: var(--brand-soft); border: 1px solid #BFDBFE;
+  margin: 18px 0;
+}
+.btn {
+  display: inline-block; padding: 8px 15px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+}
+.btn.primary { background: var(--brand); color: #FFF; border-color: var(--brand); }
+.btn.dark { background: #0F172A; color: #FFF; border-color: #0F172A; }
+.cover-img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; margin: 16px 0 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 4px 14px rgba(15,23,42,0.03);
+}
+.card img { width: 100%; aspect-ratio: 5/2; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-cat { font-size: 11px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.04em; }
+.card-title { margin: 0; font-size: 17px; line-height: 1.4; }
+.card-title a { color: var(--ink); }
+.card-desc { margin: 0; font-size: 13px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+.sec-h { font-size: 22px; margin: 32px 0 14px; letter-spacing: -0.01em; }
+.toc {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 20px; margin: 18px 0 26px;
+}
+.toc strong { display: block; font-size: 13px; margin-bottom: 8px; color: var(--muted); }
+.toc ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.toc li { margin: 4px 0; }
+.prose {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 28px; box-shadow: 0 4px 18px rgba(15,23,42,0.03);
+}
+.prose h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 14px; border-top: 1px solid var(--border); line-height: 1.35; }
+.prose h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+.prose h3 { font-size: 18px; margin: 24px 0 10px; line-height: 1.4; }
+.prose p { margin: 0 0 14px; font-size: 15.5px; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 22px; font-size: 15px; }
+.prose li { margin: 6px 0; }
+.prose blockquote {
+  margin: 18px 0; padding: 14px 18px; border-left: 4px solid var(--brand);
+  background: var(--soft); border-radius: 0 12px 12px 0;
+}
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.prose pre { background: var(--code-bg); color: var(--code-ink); padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.55; }
+.prose pre code { background: none; padding: 0; color: inherit; }
+.media-fig { margin: 22px 0; }
+.media-fig img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+.media-fig figcaption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+.video-cta {
+  margin: 20px 0; padding: 16px 18px; border-radius: 14px;
+  background: #0F172A; color: #F8FAFC;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.v-badge { font-size: 11px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.05em; }
+.v-title { font-size: 14px; font-weight: 600; color: #E2E8F0; }
+.v-btn { align-self: flex-start; background: #2563EB; color: #FFF; padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+th { background: var(--soft); font-weight: 700; }
+.faq-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 24px; margin-top: 26px; }
+.faq-box h2 { margin: 0 0 12px; font-size: 20px; }
+.faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item h3 { margin: 0 0 6px; font-size: 15.5px; }
+.faq-item p { margin: 0; font-size: 14px; color: var(--muted); }
+.rel-box { margin-top: 28px; }
+.breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+footer {
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+@media (max-width: 640px) {
+  .prose, .hero { padding: 18px; }
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="/"><span class="brand-dot"></span><span>方知微 MiniMax H3 本地制片实验室</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/">首页</a>
+        <a href="https://835213.xyz/minimax-h3-ugc-kit/">AI UGC Kit</a>
+        <a href="https://835213.xyz/comfyui-minimax-h3-3d-kit/">3D Wireframe Kit</a>
+        <a class="pill" href="/en/">EN</a>
+        <a class="pill x" href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">@superfang119</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+
+<section class="hero">
+  <span class="eyebrow">MiniMax H3 工业制片与本地全栈应用</span>
+  <h1>MiniMax H3 本地开源制片实测库 &amp; 开源工具集</h1>
+  <p class="lead">所有文章均源自本地显卡控制变量同种子实测，涵盖 ComfyUI / tela / CodecOPSD 提速、6GB–96GB 显存选型、Three.js 3D 线框控镜与 AI 短剧画质去假修复。完整视频对比与日常实时更新同步发布在 X (@superfang119)。</p>
+  <div class="cta-bar">
+    <a class="btn primary" href="/zh/minimax-h3-master-index-133/">浏览 133 篇本地实作总索引 →</a>
+    <a class="btn dark" href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">关注 X 主号 @superfang119</a>
+    <a class="btn" href="/en/">English Benchmarks</a>
+  </div>
+</section>
+
+<h2 class="sec-h">精选本地实测与排雷长文</h2>
+<section class="grid">
+<article class="card"><a href="/zh/minimax-h3-master-index-153/"><img src="/assets/minimax-h3-master-index-153/cover.png" alt="MiniMax H3 本地实战 153 篇总索引：6G 老卡到 Mac 都能跑，98 秒出 1080p 与 30 秒长镜指南" loading="lazy" /></a><div class="card-body"><span class="card-cat">全栈总索引</span><h3 class="card-title"><a href="/zh/minimax-h3-master-index-153/">MiniMax H3 本地实战 153 篇总索引：6G 老卡到 Mac 都能跑，98 秒出 1080p 与 30 秒长镜指南</a></h3><p class="card-desc">收录 153 篇本地硬件实测验证的 MiniMax H3 全链路指南与实拍演示，覆盖 6G/8G/12G/16G/Mac/24G+ 六档配置直出耗时、tela 零 VAE 98.4 秒 1080p、Three.js 与 Blender 3D 控镜、30 秒零回弹长镜、免 LoRA 换人与 0.0ms 后期特效。</p><div class="card-foot"><span>2026-12-08</span><a href="/zh/minimax-h3-master-index-153/">阅读全文 →</a></div></div></article><article class="card"><a href="/zh/minimax-h3-master-index-133/"><img src="/assets/minimax-h3-master-index-133/cover.png" alt="MiniMax H3 工业制片全栈圣经：133 篇本地真机实作总索引（3D 控镜 / 4MP 生图 / 显存提速 / 特效库）" loading="lazy" /></a><div class="card-body"><span class="card-cat">全栈总索引</span><h3 class="card-title"><a href="/zh/minimax-h3-master-index-133/">MiniMax H3 工业制片全栈圣经：133 篇本地真机实作总索引（3D 控镜 / 4MP 生图 / 显存提速 / 特效库）</a></h3><p class="card-desc">收录 133 篇本地显卡真机验证的 MiniMax H3 实作长文与视频演示，覆盖 Three.js 3D 控镜、H3-Image 4MP 布光、8G–96G 显卡提速、ComfyUI 源码排雷、多硬切短剧与 0.0ms 音画同步。</p><div class="card-foot"><span>2026-12-03</span><a href="/zh/minimax-h3-master-index-133/">阅读全文 →</a></div></div></article><article class="card"><a href="/zh/tela-v0411-minimax-h3-speed-6gb-vram/"><img src="/assets/tela-v0411-minimax-h3-speed-6gb-vram/cover.png" alt="本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑" loading="lazy" /></a><div class="card-body"><span class="card-cat">引擎提速与显存</span><h3 class="card-title"><a href="/zh/tela-v0411-minimax-h3-speed-6gb-vram/">本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑</a></h3><p class="card-desc">同种子真机对比 ComfyUI 0.46 与纯 C++ 单文件引擎 tela v0.4.11：5 秒 768p 有声片从 58.4 秒降至 31.6 秒，显存从 61.6GB 砍到 25.8GB，6GB 老显卡零崩溃跑通，附 RTX 30/40/50 显卡选型指南。</p><div class="card-foot"><span>2026-12-05</span><a href="/zh/tela-v0411-minimax-h3-speed-6gb-vram/">阅读全文 →</a></div></div></article><article class="card"><a href="/zh/tela-v0421-codecopsd-ref2va-13-benchmarks/"><img src="/assets/tela-v0421-codecopsd-ref2va-13-benchmarks/cover.png" alt="MiniMax H3 多参考生视频（Ref2VA）从 5 分钟砍到 40 秒：tela v0.4.21 与 CodecOPSD 13 组实测" loading="lazy" /></a><div class="card-body"><span class="card-cat">多参考 Ref2VA 提速</span><h3 class="card-title"><a href="/zh/tela-v0421-codecopsd-ref2va-13-benchmarks/">MiniMax H3 多参考生视频（Ref2VA）从 5 分钟砍到 40 秒：tela v0.4.21 与 CodecOPSD 13 组实测</a></h3><p class="card-desc">13 组同种子控制变量对比 ComfyUI 0.47、CodecOPSD 与 tela v0.4.21：768p 多参考视频从 318.4 秒降至 40.2–86.7 秒，12GB 显卡 60 秒稳跑，附纯缓存掉道具与裸剪丢表情避坑实录。</p><div class="card-foot"><span>2026-12-06</span><a href="/zh/tela-v0421-codecopsd-ref2va-13-benchmarks/">阅读全文 →</a></div></div></article><article class="card"><a href="/zh/threejs-minimax-h3-48-camera-control-lab/"><img src="/assets/threejs-minimax-h3-48-camera-control-lab/cover.png" alt="Three.js 控制 MiniMax H3 48 组边界实测（185 条视频）：线框去灰雾、24fps 锁音高与 5 人不串脸" loading="lazy" /></a><div class="card-body"><span class="card-cat">Three.js 3D 控镜</span><h3 class="card-title"><a href="/zh/threejs-minimax-h3-48-camera-control-lab/">Three.js 控制 MiniMax H3 48 组边界实测（185 条视频）：线框去灰雾、24fps 锁音高与 5 人不串脸</a></h3><p class="card-desc">48 组实验、185 条真机视频摸清 Three.js 控镜 MiniMax H3 的全部物理边界：黑底白线框 Edge F1 达 0.5088 彻底破白模灰雾、白模截断 keep_steps=2、非 24fps 音高翻倍陷阱与 5 人交错零换脸。</p><div class="card-foot"><span>2026-12-01</span><a href="/zh/threejs-minimax-h3-48-camera-control-lab/">阅读全文 →</a></div></div></article>
+</section>
+
+<h2 class="sec-h">免费开源在线工具套件（MIT）</h2>
+<section class="grid">
+<article class="card"><div class="card-body"><span class="card-cat">Open-Source Toolkit (MIT)</span><h3 class="card-title"><a href="https://835213.xyz/minimax-h3-ugc-kit/">MiniMax H3 开源 AI UGC 实战工坊</a></h3><p class="card-desc">1 张真实人卡 + 1 张 2×2 产品卡（必关 VAE）本机直出 2.5K 带货视频，4 步零毒词填空生成器 + 同种子实测。</p><div class="card-foot"><a href="https://835213.xyz/minimax-h3-ugc-kit/">打开在线工具 →</a><a href="https://github.com/superfang-119/minimax-h3-ugc-kit" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></article><article class="card"><div class="card-body"><span class="card-cat">Open-Source Toolkit (MIT)</span><h3 class="card-title"><a href="https://835213.xyz/comfyui-minimax-h3-3d-kit/">ComfyUI MiniMax H3 3D 线框运镜与防灰雾套件</a></h3><p class="card-desc">免配置双击即用 24.0fps Three.js 线框工作台、keep_steps=2 防灰雾配方与 17k+5 帧率体检脚本（12/07 开源首发）。</p><div class="card-foot"><a href="https://835213.xyz/comfyui-minimax-h3-3d-kit/">打开在线工具 →</a><a href="https://github.com/superfang-119/comfyui-minimax-h3-3d-kit" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></article>
+</section>
+
+    <footer>
+      <span>方知微 MiniMax H3 本地制片实验室 · 全部数据源自真机同种子实测</span>
+      <span><a href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">X (@superfang119)</a> · <a href="https://github.com/superfang-119" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/feed.xml">RSS</a></span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://835213.xyz/sitemap.xml
+Sitemap: https://835213.xyz/minimax-h3-ugc-kit/sitemap.xml
+Sitemap: https://835213.xyz/comfyui-minimax-h3-3d-kit/sitemap.xml

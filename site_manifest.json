@@ -1,0 +1,253 @@
+{
+  "site": {
+    "base_url": "https://835213.xyz",
+    "brand_zh": "方知微 MiniMax H3 本地制片实验室",
+    "brand_en": "Fang Zhiwei — MiniMax H3 Local GPU Lab",
+    "tagline_zh": "100% 本地开源显卡实测 · ComfyUI / tela / Three.js / H3-Image 真机基准与排雷手册",
+    "tagline_en": "Hardware-Verified Local MiniMax H3 Benchmarks, ComfyUI Source Audits & Open-Source Toolkits",
+    "author_name_zh": "方知微",
+    "author_name_en": "Fang Zhiwei",
+    "x_handle": "@superfang119",
+    "x_url": "https://x.com/superfang119",
+    "github_url": "https://github.com/superfang-119",
+    "index_x_url": "https://x.com/superfang119/article/2130162683853083033"
+  },
+  "tools": [
+    {
+      "name_zh": "MiniMax H3 开源 AI UGC 实战工坊",
+      "name_en": "MiniMax H3 Local AI UGC Prompt Builder",
+      "desc_zh": "1 张真实人卡 + 1 张 2×2 产品卡（必关 VAE）本机直出 2.5K 带货视频，4 步零毒词填空生成器 + 同种子实测。",
+      "desc_en": "Zero-login-gate 4-step prompt builder (--no-ref-vae 2x2 sheets, camera binary lock, same-seed VRAM benchmarks).",
+      "url_zh": "https://835213.xyz/minimax-h3-ugc-kit/",
+      "url_en": "https://835213.xyz/minimax-h3-ugc-kit/en/",
+      "repo": "https://github.com/superfang-119/minimax-h3-ugc-kit"
+    },
+    {
+      "name_zh": "ComfyUI MiniMax H3 3D 线框运镜与防灰雾套件",
+      "name_en": "ComfyUI MiniMax H3 3D Wireframe Camera Kit",
+      "desc_zh": "免配置双击即用 24.0fps Three.js 线框工作台、keep_steps=2 防灰雾配方与 17k+5 帧率体检脚本（12/07 开源首发）。",
+      "desc_en": "Zero-dependency 24.0fps Three.js wireframe camera rig studio, keep_steps=2 zero-fog recipes & 17k+5 frame guard.",
+      "url_zh": "https://835213.xyz/comfyui-minimax-h3-3d-kit/",
+      "url_en": "https://835213.xyz/comfyui-minimax-h3-3d-kit/",
+      "repo": "https://github.com/superfang-119/comfyui-minimax-h3-3d-kit"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "minimax-h3-master-index-153",
+      "draft": false,
+      "featured": true,
+      "date_published": "2026-12-08",
+      "date_modified": "2026-12-08",
+      "category_zh": "全栈总索引",
+      "category_en": "Master Index",
+      "x_article_url": "https://x.com/superfang119/article/2130162683853083033",
+      "x_status_url": "https://x.com/superfang119/status/2130162683853083033",
+      "cover_rel": "assets/minimax-h3-master-index-153/cover.png",
+      "zh_md": "content/zh/minimax-h3-master-index-153.md",
+      "en_md": "content/en/minimax-h3-master-index-153.md",
+      "title_zh": "MiniMax H3 本地实战 153 篇总索引：6G 老卡到 Mac 都能跑，98 秒出 1080p 与 30 秒长镜指南",
+      "description_zh": "收录 153 篇本地硬件实测验证的 MiniMax H3 全链路指南与实拍演示，覆盖 6G/8G/12G/16G/Mac/24G+ 六档配置直出耗时、tela 零 VAE 98.4 秒 1080p、Three.js 与 Blender 3D 控镜、30 秒零回弹长镜、免 LoRA 换人与 0.0ms 后期特效。",
+      "keywords_zh": ["MiniMax H3 总索引", "MiniMax H3 显存要求", "MiniMax H3 ComfyUI", "tela 1080p", "本地 AI 视频"],
+      "title_en": "MiniMax H3 Local GPU Master Index (153 Guides): 6GB to Mac Benchmarks, 98s 1080p & 30s Long Takes",
+      "description_en": "Complete hub of 153 hardware-verified MiniMax H3 field guides across 6GB/8GB/12GB/16GB/Mac/24GB+ setups, covering tela 98.4s 1080p zero-VAE decoding, CodecOPSD 4x Ref2VA speedup, 3D wireframe camera control, and 30s non-looping takes.",
+      "keywords_en": ["MiniMax H3 master index", "MiniMax H3 VRAM", "MiniMax H3 ComfyUI", "tela MiniMax H3 1080p", "local AI video"],
+      "faq_zh": [
+        {
+          "q": "6GB 或 8GB 显存跑本地 MiniMax H3，第一步最容易踩什么坑？",
+          "a": "最常见的是直接硬下全量未量化权重或未调大系统页面文件，导致加载模型阶段直接报错退出。应先从 01 栏 tela 流式方案或 INT4 量化版起步，并把 Windows 虚拟内存页面文件开到 32GB 以上。"
+        },
+        {
+          "q": "为什么用 3D 软件导出深度图控制 MiniMax H3 运镜，人物脸容易发灰或变糊？",
+          "a": "因为深度图和全步数硬控会把 3D 灰模纹理一路带进中后期去噪。改成高反差线框图，并把控制权重只开在前 15% 步数（第 2 步后松手），既能锁死走位又能保住真实肤质。"
+        },
+        {
+          "q": "30 秒长镜头拍到一半人物总会闪回起点，是模型坏了吗？",
+          "a": "这并非模型出故障，根源在于时间窗交接时缺少正确的连续潜空间衔接策略。可直接参考 03 栏 ComfyUI PR #17993 实测里的长镜头分段策略，并把总帧数对齐到 73 / 90 / 107 / 124 网格。"
+        }
+      ],
+      "faq_en": [
+        {
+          "q": "What is the most common mistake on 6GB or 8GB GPUs running MiniMax H3 locally?",
+          "a": "Downloading full unquantized checkpoints or leaving Windows pagefile too small causes immediate OOM crashes. Start with tela v0.4.21 streaming offload (INT4) or FreeVideo and set Windows virtual memory to at least 32GB."
+        },
+        {
+          "q": "Why do faces turn gray or blurry when driving MiniMax H3 with 3D depth maps?",
+          "a": "Pure depth maps and full-step conditioning leak flat gray proxy shading into denoising. Switch to high-contrast wireframe renders and cut off control strength after the first 15% of steps (~step 2)."
+        },
+        {
+          "q": "How do you prevent 30-second MiniMax H3 shots from looping back to frame 1?",
+          "a": "Use proper continuous latent context handoff instead of naive chunk splits (see ComfyUI PR #17993 in Module 03) and align total frame counts to the 17k+5 grid (73 / 90 / 107 / 124 frames)."
+        }
+      ]
+    },
+    {
+      "slug": "minimax-h3-master-index-133",
+      "draft": false,
+      "featured": false,
+      "date_published": "2026-12-03",
+      "date_modified": "2026-12-06",
+      "category_zh": "全栈总索引",
+      "category_en": "Master Index",
+      "x_article_url": "https://x.com/superfang119/article/2128326015323931056",
+      "x_status_url": "https://x.com/superfang119/status/2128326015323931056",
+      "cover_rel": "assets/minimax-h3-master-index-133/cover.png",
+      "zh_md": "content/zh/minimax-h3-master-index-133.md",
+      "en_md": "content/en/minimax-h3-master-index-133.md",
+      "title_zh": "MiniMax H3 工业制片全栈圣经：133 篇本地真机实作总索引（3D 控镜 / 4MP 生图 / 显存提速 / 特效库）",
+      "description_zh": "收录 133 篇本地显卡真机验证的 MiniMax H3 实作长文与视频演示，覆盖 Three.js 3D 控镜、H3-Image 4MP 布光、8G–96G 显卡提速、ComfyUI 源码排雷、多硬切短剧与 0.0ms 音画同步。",
+      "keywords_zh": ["MiniMax H3 教程", "MiniMax H3 ComfyUI", "MiniMax H3 显存要求", "MiniMax H3-Image", "本地 AI 视频制作"],
+      "title_en": "MiniMax H3 Local Filmmaking Master Index: 133 Hardware-Verified Guides & Benchmarks",
+      "description_en": "Complete hub of 133 real-GPU MiniMax H3 guides covering Three.js 3D camera control, H3-Image 4MP lighting, 6GB-96GB VRAM speed benchmarks, ComfyUI source audits, and zero-drift audio mastering.",
+      "keywords_en": ["MiniMax H3 guide", "MiniMax H3 ComfyUI", "MiniMax H3 VRAM requirements", "local AI video benchmarks", "MiniMax H3-Image"],
+      "faq_zh": [
+        {
+          "q": "8GB 到 24GB 消费级显卡能在本地跑 MiniMax H3 吗？",
+          "a": "可以。6GB–8GB 老显卡可用 tela 通用 INT4 版加显存预算锁或 FreeVideo 起步；12GB–16GB 可走 tela v0.4.21 或 ComfyUI INT8/CodecOPSD；24GB（RTX 3090/4090）可流畅跑通 pi-H3 4 步、FastH3 OmniRef 8 步与 RelayVSR 2x。"
+        },
+        {
+          "q": "这 133 篇 MiniMax H3 实测应该按什么顺序阅读？",
+          "a": "按你当下最卡的环节切入即可：控运镜先读 Three.js 48 组边界实测，嫌慢爆显存先读 tela 与 pi-H3 横评，生图塑料感看一万张 H3-Image 验尸与 210 组布光规律。"
+        }
+      ],
+      "faq_en": [
+        {
+          "q": "Can consumer 8GB to 24GB GPUs run MiniMax H3 locally?",
+          "a": "Yes. 6-8 GB cards can run tela INT4 with --vram-budget or FreeVideo; 12-16 GB cards run tela v0.4.21 Ref2VA in 42-60 seconds; 24 GB GPUs (RTX 3090/4090) handle daily ComfyUI pi-H3, FastH3 OmniRef, and RelayVSR 2x smoothly."
+        },
+        {
+          "q": "Where can I watch the embedded 48kHz native-audio comparison clips?",
+          "a": "All full-resolution 48kHz audio-video comparison reels and community discussions are hosted directly on the linked X Articles under @superfang119."
+        }
+      ]
+    },
+    {
+      "slug": "tela-v0411-minimax-h3-speed-6gb-vram",
+      "draft": false,
+      "featured": true,
+      "date_published": "2026-12-05",
+      "date_modified": "2026-12-06",
+      "category_zh": "引擎提速与显存",
+      "category_en": "Speed & VRAM Benchmarks",
+      "x_article_url": "https://x.com/superfang119/article/2129229532045643851",
+      "x_status_url": "https://x.com/superfang119/status/2129229532045643851",
+      "cover_rel": "assets/tela-v0411-minimax-h3-speed-6gb-vram/cover.png",
+      "zh_md": "content/zh/tela-v0411-minimax-h3-speed-6gb-vram.md",
+      "en_md": "content/en/tela-v0411-minimax-h3-speed-6gb-vram.md",
+      "title_zh": "本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑",
+      "description_zh": "同种子真机对比 ComfyUI 0.46 与纯 C++ 单文件引擎 tela v0.4.11：5 秒 768p 有声片从 58.4 秒降至 31.6 秒，显存从 61.6GB 砍到 25.8GB，6GB 老显卡零崩溃跑通，附 RTX 30/40/50 显卡选型指南。",
+      "keywords_zh": ["MiniMax H3 提速", "tela ComfyUI 对比", "MiniMax H3 6GB 显存", "RTX 4090 MiniMax H3", "NVFP4 INT4 选型"],
+      "title_en": "MiniMax H3 1.85x Faster Local Benchmark: tela v0.4.11 vs ComfyUI (31.6s & 6GB VRAM)",
+      "description_en": "Same-seed local GPU benchmark comparing ComfyUI 0.46 vs C++20 engine tela v0.4.11 on MiniMax H3 768p stereo video: 31.6s runtime, 58% less VRAM, dynamic LoRA (+3.28s), and 6GB streaming verification.",
+      "keywords_en": ["MiniMax H3 tela benchmark", "tela vs ComfyUI", "MiniMax H3 6GB VRAM", "MiniMax H3 NVFP4 INT4", "local AI video speed"],
+      "faq_zh": [
+        {
+          "q": "RTX 3090 / 4090 跑 tela 应该下载 NVFP4 还是 INT4 版本？",
+          "a": "RTX 30/40 系显卡务必下载 11.8 GB 通用 INT4 版（sfumato-ai/MiniMax-H3-INT4），不要下错 12.8 GB 的 RTX 50 系（Blackwell）专属 NVFP4 版。"
+        },
+        {
+          "q": "用了 tela 还需要保留 ComfyUI 吗？",
+          "a": "两者定位互补：ComfyUI 适合做 3D 线框控镜、复杂多节点实验与插件组合；tela 适合在配方定型后以更低显存和近两倍速度批量出片。"
+        },
+        {
+          "q": "6GB 显存老显卡真能用 tela 跑 MiniMax H3 吗？",
+          "a": "实测开启 --vram-budget 6gb 流式显存预算锁后，活跃显存工作集可压在 5.33 GB 左右零崩溃出片，适合消费卡离线渲染。"
+        }
+      ],
+      "faq_en": [
+        {
+          "q": "Should RTX 30/40 GPUs download MiniMax-H3-INT4 or MiniMax-H3-NVFP4 for tela?",
+          "a": "RTX 30 and 40 series GPUs must use the universal 11.8 GB MiniMax-H3-INT4 checkpoint. The 12.8 GB MiniMax-H3-NVFP4 checkpoint is specifically for RTX 50 series (Blackwell) FP4 hardware."
+        },
+        {
+          "q": "Can 6GB VRAM GPUs really run MiniMax H3 locally with tela?",
+          "a": "Yes. Passing --vram-budget 6gb activates streaming offload with a verified 5.33 GB active working set and zero OOM crashes."
+        }
+      ]
+    },
+    {
+      "slug": "tela-v0421-codecopsd-ref2va-13-benchmarks",
+      "draft": false,
+      "featured": true,
+      "date_published": "2026-12-06",
+      "date_modified": "2026-12-06",
+      "category_zh": "多参考 Ref2VA 提速",
+      "category_en": "Multi-Reference Ref2VA",
+      "x_article_url": "https://x.com/superfang119/article/2129421209641332756",
+      "x_status_url": "https://x.com/superfang119/status/2129421209641332756",
+      "cover_rel": "assets/tela-v0421-codecopsd-ref2va-13-benchmarks/cover.png",
+      "zh_md": "content/zh/tela-v0421-codecopsd-ref2va-13-benchmarks.md",
+      "en_md": "content/en/tela-v0421-codecopsd-ref2va-13-benchmarks.md",
+      "title_zh": "MiniMax H3 多参考生视频（Ref2VA）从 5 分钟砍到 40 秒：tela v0.4.21 与 CodecOPSD 13 组实测",
+      "description_zh": "13 组同种子控制变量对比 ComfyUI 0.47、CodecOPSD 与 tela v0.4.21：768p 多参考视频从 318.4 秒降至 40.2–86.7 秒，12GB 显卡 60 秒稳跑，附纯缓存掉道具与裸剪丢表情避坑实录。",
+      "keywords_zh": ["MiniMax H3 Ref2VA", "CodecOPSD 实测", "tela v0.4.21", "MiniMax H3 12GB 显存", "ComfyUI 多参考提速"],
+      "title_en": "MiniMax H3 Ref2VA From 318s to 40s: 13-Run tela v0.4.21 & CodecOPSD Benchmark (12GB GPU)",
+      "description_en": "13 same-seed controlled runs comparing ComfyUI 0.47, Adobe CodecOPSD, and tela v0.4.21 on 768p multi-reference MiniMax H3 video: 3.67x-7.92x speedup, verified 12GB/16GB VRAM runs, and ablation pitfalls.",
+      "keywords_en": ["MiniMax H3 Ref2VA benchmark", "CodecOPSD MiniMax H3", "tela v0.4.21", "MiniMax H3 12GB VRAM", "ComfyUI multi-reference speedup"],
+      "faq_zh": [
+        {
+          "q": "CodecOPSD 的 2.6GB 专用 LoRA 可以不下载直接裸剪枝吗？",
+          "a": "不建议。实测裸剪枝会把人物挥拳时的张嘴喊声表情和气势剪没；挂满专用 LoRA 才能保住五官神态与原声节奏。"
+        },
+        {
+          "q": "12GB 和 16GB 消费卡能跑 MiniMax H3 768p 多参考视频（Ref2VA）吗？",
+          "a": "实测在 tela v0.4.21 上硬锁 16GB 显存预算可 11.4GB 全驻零换页 42.8 秒出片；硬锁 12GB 预算自动流式换页 60.0 秒稳跑，画质零缩水。"
+        },
+        {
+          "q": "静音训练的 CodecOPSD LoRA 会不会让 MiniMax H3 中文原生对白变哑？",
+          "a": "不会。768p 中文对白实测包络相关性达 0.9574，响度差仅 0.04 dB，语音清晰度与字词咬合保持完好。"
+        }
+      ],
+      "faq_en": [
+        {
+          "q": "Can I skip the 2.6 GB CodecOPSD LoRA and run bare token pruning?",
+          "a": "Not recommended. Bare pruning flattens dynamic facial expressions and vocal punch energy under 1:1 inspection. Keep the dedicated LoRA loaded at full strength."
+        },
+        {
+          "q": "Does the silent-trained CodecOPSD LoRA mute native MiniMax H3 speech?",
+          "a": "No. Controlled 768p speech tests measured 0.9574 audio envelope correlation and a 0.04 dB loudness delta with clean word-level intelligibility."
+        }
+      ]
+    },
+    {
+      "slug": "threejs-minimax-h3-48-camera-control-lab",
+      "draft": false,
+      "featured": true,
+      "date_published": "2026-12-01",
+      "date_modified": "2026-12-06",
+      "category_zh": "Three.js 3D 控镜",
+      "category_en": "3D Camera Control",
+      "x_article_url": "https://x.com/superfang119/article/2127594327048409094",
+      "x_status_url": "https://x.com/superfang119/status/2127594327048409094",
+      "cover_rel": "assets/threejs-minimax-h3-48-camera-control-lab/cover.png",
+      "zh_md": "content/zh/threejs-minimax-h3-48-camera-control-lab.md",
+      "en_md": "content/en/threejs-minimax-h3-48-camera-control-lab.md",
+      "title_zh": "Three.js 控制 MiniMax H3 48 组边界实测（185 条视频）：线框去灰雾、24fps 锁音高与 5 人不串脸",
+      "description_zh": "48 组实验、185 条真机视频摸清 Three.js 控镜 MiniMax H3 的全部物理边界：黑底白线框 Edge F1 达 0.5088 彻底破白模灰雾、白模截断 keep_steps=2、非 24fps 音高翻倍陷阱与 5 人交错零换脸。",
+      "keywords_zh": ["Three.js MiniMax H3", "MiniMax H3 控镜", "ComfyUI 3D 线框去灰雾", "keep_steps=2", "MiniMax H3 声音变调 24fps"],
+      "title_en": "Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock & 5-Actor Blocking",
+      "description_en": "185 verified GPU runs mapping exact MiniMax H3 3D control thresholds: wireframe vs solid clay (Edge F1 0.5088), keep_steps=2 fog cutoff (20.8% to 2.9%), 24.0fps vocoder pitch lock, and surgical mask editing.",
+      "keywords_en": ["Three.js MiniMax H3 camera control", "MiniMax H3 gray fog fix", "keep_steps=2 ComfyUI", "MiniMax H3 24fps audio pitch", "MiniMax H3 wireframe ControlNet"],
+      "faq_zh": [
+        {
+          "q": "喂给 MiniMax H3 的 3D 白模为什么会让写实人脸发灰起雾？",
+          "a": "全步数注入实心 Lambert 白模会带来 20.82% 的灰雾色彩污染。最佳解法是导出黑底纯白细线框（Edge F1=0.5088，污染 0.0073），或将白模控制步数截断在 keep_steps=2（灰雾直降至 2.89%）。"
+        },
+        {
+          "q": "为什么 3D 引导视频画面对了，MiniMax H3 出来的原声却变低沉或尖成花栗鼠？",
+          "a": "MiniMax H3 原生 48kHz 声码器死锁 24.0fps。直接喂 60fps 浏览器录屏会导致音高暴跌 -60%，12fps 会飙升 +100%，所有引导视频必须先锁定精确 24.0fps。"
+        }
+      ],
+      "faq_en": [
+        {
+          "q": "How do I eliminate gray fog when using 3D renders with MiniMax H3 in ComfyUI?",
+          "a": "Render a high-contrast white wireframe on pure black (Edge F1 = 0.5088, leakage 0.0073), or stop solid clay guidance at keep_steps = 2 (end_percent = 0.25) to drop gray fog from 20.82% down to 2.89%."
+        },
+        {
+          "q": "Why does 60fps screen capture distort native audio pitch in MiniMax H3?",
+          "a": "MiniMax H3 anchors native 48kHz audio synthesis to 24.0fps. Feeding 60fps drops pitch by -60% and 12fps shifts pitch +100%; always export or remux 3D guides to constant 24.0fps."
+        }
+      ]
+    }
+  ]
+}

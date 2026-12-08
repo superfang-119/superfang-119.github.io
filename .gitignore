@@ -1,0 +1,6 @@
+local_sources.json
+drafts/
+__pycache__/
+*.pyc
+*.bak
+.DS_Store

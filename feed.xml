@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>方知微 MiniMax H3 本地制片实验室</title>
+    <link>https://835213.xyz/</link>
+    <description>100% 本地开源显卡实测 · ComfyUI / tela / Three.js / H3-Image 真机基准与排雷手册</description>
+    <item>
+      <title>MiniMax H3 本地实战 153 篇总索引：6G 老卡到 Mac 都能跑，98 秒出 1080p 与 30 秒长镜指南</title>
+      <link>https://835213.xyz/zh/minimax-h3-master-index-153/</link>
+      <guid>https://835213.xyz/zh/minimax-h3-master-index-153/</guid>
+      <description>收录 153 篇本地硬件实测验证的 MiniMax H3 全链路指南与实拍演示，覆盖 6G/8G/12G/16G/Mac/24G+ 六档配置直出耗时、tela 零 VAE 98.4 秒 1080p、Three.js 与 Blender 3D 控镜、30 秒零回弹长镜、免 LoRA 换人与 0.0ms 后期特效。</description>
+    </item>
+    <item>
+      <title>MiniMax H3 Local GPU Master Index (153 Guides): 6GB to Mac Benchmarks, 98s 1080p &amp; 30s Long Takes</title>
+      <link>https://835213.xyz/en/minimax-h3-master-index-153/</link>
+      <guid>https://835213.xyz/en/minimax-h3-master-index-153/</guid>
+      <description>Complete hub of 153 hardware-verified MiniMax H3 field guides across 6GB/8GB/12GB/16GB/Mac/24GB+ setups, covering tela 98.4s 1080p zero-VAE decoding, CodecOPSD 4x Ref2VA speedup, 3D wireframe camera control, and 30s non-looping takes.</description>
+    </item>
+    <item>
+      <title>MiniMax H3 工业制片全栈圣经：133 篇本地真机实作总索引（3D 控镜 / 4MP 生图 / 显存提速 / 特效库）</title>
+      <link>https://835213.xyz/zh/minimax-h3-master-index-133/</link>
+      <guid>https://835213.xyz/zh/minimax-h3-master-index-133/</guid>
+      <description>收录 133 篇本地显卡真机验证的 MiniMax H3 实作长文与视频演示，覆盖 Three.js 3D 控镜、H3-Image 4MP 布光、8G–96G 显卡提速、ComfyUI 源码排雷、多硬切短剧与 0.0ms 音画同步。</description>
+    </item>
+    <item>
+      <title>MiniMax H3 Local Filmmaking Master Index: 133 Hardware-Verified Guides &amp; Benchmarks</title>
+      <link>https://835213.xyz/en/minimax-h3-master-index-133/</link>
+      <guid>https://835213.xyz/en/minimax-h3-master-index-133/</guid>
+      <description>Complete hub of 133 real-GPU MiniMax H3 guides covering Three.js 3D camera control, H3-Image 4MP lighting, 6GB-96GB VRAM speed benchmarks, ComfyUI source audits, and zero-drift audio mastering.</description>
+    </item>
+    <item>
+      <title>本地跑 MiniMax H3 提速两倍：开源引擎 tela v0.4.11 实测 31.6 秒反超 ComfyUI，6GB 显存可跑</title>
+      <link>https://835213.xyz/zh/tela-v0411-minimax-h3-speed-6gb-vram/</link>
+      <guid>https://835213.xyz/zh/tela-v0411-minimax-h3-speed-6gb-vram/</guid>
+      <description>同种子真机对比 ComfyUI 0.46 与纯 C++ 单文件引擎 tela v0.4.11：5 秒 768p 有声片从 58.4 秒降至 31.6 秒，显存从 61.6GB 砍到 25.8GB，6GB 老显卡零崩溃跑通，附 RTX 30/40/50 显卡选型指南。</description>
+    </item>
+    <item>
+      <title>MiniMax H3 1.85x Faster Local Benchmark: tela v0.4.11 vs ComfyUI (31.6s &amp; 6GB VRAM)</title>
+      <link>https://835213.xyz/en/tela-v0411-minimax-h3-speed-6gb-vram/</link>
+      <guid>https://835213.xyz/en/tela-v0411-minimax-h3-speed-6gb-vram/</guid>
+      <description>Same-seed local GPU benchmark comparing ComfyUI 0.46 vs C++20 engine tela v0.4.11 on MiniMax H3 768p stereo video: 31.6s runtime, 58% less VRAM, dynamic LoRA (+3.28s), and 6GB streaming verification.</description>
+    </item>
+    <item>
+      <title>MiniMax H3 多参考生视频（Ref2VA）从 5 分钟砍到 40 秒：tela v0.4.21 与 CodecOPSD 13 组实测</title>
+      <link>https://835213.xyz/zh/tela-v0421-codecopsd-ref2va-13-benchmarks/</link>
+      <guid>https://835213.xyz/zh/tela-v0421-codecopsd-ref2va-13-benchmarks/</guid>
+      <description>13 组同种子控制变量对比 ComfyUI 0.47、CodecOPSD 与 tela v0.4.21：768p 多参考视频从 318.4 秒降至 40.2–86.7 秒，12GB 显卡 60 秒稳跑，附纯缓存掉道具与裸剪丢表情避坑实录。</description>
+    </item>
+    <item>
+      <title>MiniMax H3 Ref2VA From 318s to 40s: 13-Run tela v0.4.21 &amp; CodecOPSD Benchmark (12GB GPU)</title>
+      <link>https://835213.xyz/en/tela-v0421-codecopsd-ref2va-13-benchmarks/</link>
+      <guid>https://835213.xyz/en/tela-v0421-codecopsd-ref2va-13-benchmarks/</guid>
+      <description>13 same-seed controlled runs comparing ComfyUI 0.47, Adobe CodecOPSD, and tela v0.4.21 on 768p multi-reference MiniMax H3 video: 3.67x-7.92x speedup, verified 12GB/16GB VRAM runs, and ablation pitfalls.</description>
+    </item>
+    <item>
+      <title>Three.js 控制 MiniMax H3 48 组边界实测（185 条视频）：线框去灰雾、24fps 锁音高与 5 人不串脸</title>
+      <link>https://835213.xyz/zh/threejs-minimax-h3-48-camera-control-lab/</link>
+      <guid>https://835213.xyz/zh/threejs-minimax-h3-48-camera-control-lab/</guid>
+      <description>48 组实验、185 条真机视频摸清 Three.js 控镜 MiniMax H3 的全部物理边界：黑底白线框 Edge F1 达 0.5088 彻底破白模灰雾、白模截断 keep_steps=2、非 24fps 音高翻倍陷阱与 5 人交错零换脸。</description>
+    </item>
+    <item>
+      <title>Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock &amp; 5-Actor Blocking</title>
+      <link>https://835213.xyz/en/threejs-minimax-h3-48-camera-control-lab/</link>
+      <guid>https://835213.xyz/en/threejs-minimax-h3-48-camera-control-lab/</guid>
+      <description>185 verified GPU runs mapping exact MiniMax H3 3D control thresholds: wireframe vs solid clay (Edge F1 0.5088), keep_steps=2 fog cutoff (20.8% to 2.9%), 24.0fps vocoder pitch lock, and surgical mask editing.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fang Zhiwei — MiniMax H3 Local GPU Lab — Hardware-Verified Local MiniMax H3 Benchmarks, ComfyUI Source Audits &amp; Open-Source Toolkits</title>
+  <meta name="description" content="Hardware-Verified Local MiniMax H3 Benchmarks, ComfyUI Source Audits &amp; Open-Source Toolkits" />
+  <meta name="keywords" content="MiniMax H3, MiniMax H3 ComfyUI, MiniMax H3 VRAM benchmark, tela MiniMax H3, Three.js camera control, local AI video" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://835213.xyz/en/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://835213.xyz/" />
+  <link rel="alternate" hreflang="en" href="https://835213.xyz/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://835213.xyz/" />
+  <link rel="alternate" type="application/rss+xml" title="MiniMax H3 Lab RSS" href="/feed.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:title" content="Fang Zhiwei — MiniMax H3 Local GPU Lab — Hardware-Verified Local MiniMax H3 Benchmarks, ComfyUI Source Audits &amp; Open-Source Toolkits" />
+  <meta property="og:description" content="Hardware-Verified Local MiniMax H3 Benchmarks, ComfyUI Source Audits &amp; Open-Source Toolkits" />
+  <meta property="og:url" content="https://835213.xyz/en/" />
+  <meta property="og:image" content="https://835213.xyz/assets/minimax-h3-master-index-153/cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@superfang119" />
+  <meta name="twitter:title" content="Fang Zhiwei — MiniMax H3 Local GPU Lab — Hardware-Verified Local MiniMax H3 Benchmarks, ComfyUI Source Audits &amp; Open-Source Toolkits" />
+  <meta name="twitter:description" content="Hardware-Verified Local MiniMax H3 Benchmarks, ComfyUI Source Audits &amp; Open-Source Toolkits" />
+  <meta name="twitter:image" content="https://835213.xyz/assets/minimax-h3-master-index-153/cover.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Fang Zhiwei — MiniMax H3 Local GPU Lab",
+      "url": "https://835213.xyz/en/",
+      "inLanguage": "en",
+      "description": "Hardware-Verified Local MiniMax H3 Benchmarks, ComfyUI Source Audits & Open-Source Toolkits"
+    },
+    {
+      "@type": "Person",
+      "name": "Fang Zhiwei",
+      "url": "https://x.com/superfang119",
+      "sameAs": [
+        "https://x.com/superfang119",
+        "https://github.com/superfang-119",
+        "https://835213.xyz/"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MiniMax H3 Local GPU Master Index (153 Guides): 6GB to Mac Benchmarks, 98s 1080p & 30s Long Takes",
+          "url": "https://835213.xyz/en/minimax-h3-master-index-153/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MiniMax H3 Local Filmmaking Master Index: 133 Hardware-Verified Guides & Benchmarks",
+          "url": "https://835213.xyz/en/minimax-h3-master-index-133/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MiniMax H3 1.85x Faster Local Benchmark: tela v0.4.11 vs ComfyUI (31.6s & 6GB VRAM)",
+          "url": "https://835213.xyz/en/tela-v0411-minimax-h3-speed-6gb-vram/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MiniMax H3 Ref2VA From 318s to 40s: 13-Run tela v0.4.21 & CodecOPSD Benchmark (12GB GPU)",
+          "url": "https://835213.xyz/en/tela-v0421-codecopsd-ref2va-13-benchmarks/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock & 5-Actor Blocking",
+          "url": "https://835213.xyz/en/threejs-minimax-h3-48-camera-control-lab/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --soft: #F1F5F9;
+  --ink: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --brand: #2563EB;
+  --brand-soft: #EFF6FF;
+  --ok: #059669;
+  --ok-soft: #ECFDF5;
+  --code-bg: #0F172A;
+  --code-ink: #E2E8F0;
+  --r: 16px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-in {
+  max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.brand { font-weight: 800; font-size: 16px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); display: inline-block; }
+.nav { display: flex; gap: 14px; align-items: center; font-size: 13px; font-weight: 600; flex-wrap: wrap; }
+.pill {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+}
+.pill.x { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
+.wrap.article { max-width: 860px; }
+.hero {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 28px; box-shadow: 0 10px 28px rgba(15,23,42,0.05); margin-bottom: 28px;
+}
+.eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 700; color: var(--brand);
+  background: var(--brand-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+h1 { margin: 0 0 12px; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.28; letter-spacing: -0.02em; }
+.lead { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+.meta-row { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.cta-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  padding: 14px 16px; border-radius: 12px; background: var(--brand-soft); border: 1px solid #BFDBFE;
+  margin: 18px 0;
+}
+.btn {
+  display: inline-block; padding: 8px 15px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+}
+.btn.primary { background: var(--brand); color: #FFF; border-color: var(--brand); }
+.btn.dark { background: #0F172A; color: #FFF; border-color: #0F172A; }
+.cover-img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; margin: 16px 0 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 4px 14px rgba(15,23,42,0.03);
+}
+.card img { width: 100%; aspect-ratio: 5/2; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-cat { font-size: 11px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.04em; }
+.card-title { margin: 0; font-size: 17px; line-height: 1.4; }
+.card-title a { color: var(--ink); }
+.card-desc { margin: 0; font-size: 13px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+.sec-h { font-size: 22px; margin: 32px 0 14px; letter-spacing: -0.01em; }
+.toc {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 20px; margin: 18px 0 26px;
+}
+.toc strong { display: block; font-size: 13px; margin-bottom: 8px; color: var(--muted); }
+.toc ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.toc li { margin: 4px 0; }
+.prose {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 28px; box-shadow: 0 4px 18px rgba(15,23,42,0.03);
+}
+.prose h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 14px; border-top: 1px solid var(--border); line-height: 1.35; }
+.prose h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+.prose h3 { font-size: 18px; margin: 24px 0 10px; line-height: 1.4; }
+.prose p { margin: 0 0 14px; font-size: 15.5px; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 22px; font-size: 15px; }
+.prose li { margin: 6px 0; }
+.prose blockquote {
+  margin: 18px 0; padding: 14px 18px; border-left: 4px solid var(--brand);
+  background: var(--soft); border-radius: 0 12px 12px 0;
+}
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.prose pre { background: var(--code-bg); color: var(--code-ink); padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.55; }
+.prose pre code { background: none; padding: 0; color: inherit; }
+.media-fig { margin: 22px 0; }
+.media-fig img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+.media-fig figcaption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+.video-cta {
+  margin: 20px 0; padding: 16px 18px; border-radius: 14px;
+  background: #0F172A; color: #F8FAFC;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.v-badge { font-size: 11px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.05em; }
+.v-title { font-size: 14px; font-weight: 600; color: #E2E8F0; }
+.v-btn { align-self: flex-start; background: #2563EB; color: #FFF; padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+th { background: var(--soft); font-weight: 700; }
+.faq-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 24px; margin-top: 26px; }
+.faq-box h2 { margin: 0 0 12px; font-size: 20px; }
+.faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item h3 { margin: 0 0 6px; font-size: 15.5px; }
+.faq-item p { margin: 0; font-size: 14px; color: var(--muted); }
+.rel-box { margin-top: 28px; }
+.breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+footer {
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+@media (max-width: 640px) {
+  .prose, .hero { padding: 18px; }
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="/en/"><span class="brand-dot"></span><span>Fang Zhiwei — MiniMax H3 Local GPU Lab</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="https://835213.xyz/minimax-h3-ugc-kit/en/">AI UGC Kit</a>
+        <a href="https://835213.xyz/comfyui-minimax-h3-3d-kit/">3D Wireframe Kit</a>
+        <a class="pill" href="/">中文</a>
+        <a class="pill x" href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">@superfang119</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+
+<section class="hero">
+  <span class="eyebrow">100% Open-Weight Local Video Engineering</span>
+  <h1>MiniMax H3 Local GPU Benchmarks, Field Guides &amp; Open-Source Kits</h1>
+  <p class="lead">Same-seed hardware benchmarks, ComfyUI source audits, VRAM sizing guides (6 GB to 96 GB), Three.js 3D camera control thresholds, and MIT open-source toolkits for local MiniMax H3 video production by Fang Zhiwei (@superfang119).</p>
+  <div class="cta-bar">
+    <a class="btn primary" href="/en/minimax-h3-master-index-133/">Browse 133-Guide Master Index →</a>
+    <a class="btn dark" href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">Follow @superfang119 on X</a>
+    <a class="btn" href="/">中文完整实测站</a>
+  </div>
+</section>
+
+<h2 class="sec-h">Featured Same-Seed Benchmarks & Field Guides</h2>
+<section class="grid">
+<article class="card"><a href="/en/minimax-h3-master-index-153/"><img src="/assets/minimax-h3-master-index-153/cover.png" alt="MiniMax H3 Local GPU Master Index (153 Guides): 6GB to Mac Benchmarks, 98s 1080p &amp; 30s Long Takes" loading="lazy" /></a><div class="card-body"><span class="card-cat">Master Index</span><h3 class="card-title"><a href="/en/minimax-h3-master-index-153/">MiniMax H3 Local GPU Master Index (153 Guides): 6GB to Mac Benchmarks, 98s 1080p &amp; 30s Long Takes</a></h3><p class="card-desc">Complete hub of 153 hardware-verified MiniMax H3 field guides across 6GB/8GB/12GB/16GB/Mac/24GB+ setups, covering tela 98.4s 1080p zero-VAE decoding, CodecOPSD 4x Ref2VA speedup, 3D wireframe camera control, and 30s non-looping takes.</p><div class="card-foot"><span>2026-12-08</span><a href="/en/minimax-h3-master-index-153/">Read Benchmark →</a></div></div></article><article class="card"><a href="/en/minimax-h3-master-index-133/"><img src="/assets/minimax-h3-master-index-133/cover.png" alt="MiniMax H3 Local Filmmaking Master Index: 133 Hardware-Verified Guides &amp; Benchmarks" loading="lazy" /></a><div class="card-body"><span class="card-cat">Master Index</span><h3 class="card-title"><a href="/en/minimax-h3-master-index-133/">MiniMax H3 Local Filmmaking Master Index: 133 Hardware-Verified Guides &amp; Benchmarks</a></h3><p class="card-desc">Complete hub of 133 real-GPU MiniMax H3 guides covering Three.js 3D camera control, H3-Image 4MP lighting, 6GB-96GB VRAM speed benchmarks, ComfyUI source audits, and zero-drift audio mastering.</p><div class="card-foot"><span>2026-12-03</span><a href="/en/minimax-h3-master-index-133/">Read Benchmark →</a></div></div></article><article class="card"><a href="/en/tela-v0411-minimax-h3-speed-6gb-vram/"><img src="/assets/tela-v0411-minimax-h3-speed-6gb-vram/cover.png" alt="MiniMax H3 1.85x Faster Local Benchmark: tela v0.4.11 vs ComfyUI (31.6s &amp; 6GB VRAM)" loading="lazy" /></a><div class="card-body"><span class="card-cat">Speed &amp; VRAM Benchmarks</span><h3 class="card-title"><a href="/en/tela-v0411-minimax-h3-speed-6gb-vram/">MiniMax H3 1.85x Faster Local Benchmark: tela v0.4.11 vs ComfyUI (31.6s &amp; 6GB VRAM)</a></h3><p class="card-desc">Same-seed local GPU benchmark comparing ComfyUI 0.46 vs C++20 engine tela v0.4.11 on MiniMax H3 768p stereo video: 31.6s runtime, 58% less VRAM, dynamic LoRA (+3.28s), and 6GB streaming verification.</p><div class="card-foot"><span>2026-12-05</span><a href="/en/tela-v0411-minimax-h3-speed-6gb-vram/">Read Benchmark →</a></div></div></article><article class="card"><a href="/en/tela-v0421-codecopsd-ref2va-13-benchmarks/"><img src="/assets/tela-v0421-codecopsd-ref2va-13-benchmarks/cover.png" alt="MiniMax H3 Ref2VA From 318s to 40s: 13-Run tela v0.4.21 &amp; CodecOPSD Benchmark (12GB GPU)" loading="lazy" /></a><div class="card-body"><span class="card-cat">Multi-Reference Ref2VA</span><h3 class="card-title"><a href="/en/tela-v0421-codecopsd-ref2va-13-benchmarks/">MiniMax H3 Ref2VA From 318s to 40s: 13-Run tela v0.4.21 &amp; CodecOPSD Benchmark (12GB GPU)</a></h3><p class="card-desc">13 same-seed controlled runs comparing ComfyUI 0.47, Adobe CodecOPSD, and tela v0.4.21 on 768p multi-reference MiniMax H3 video: 3.67x-7.92x speedup, verified 12GB/16GB VRAM runs, and ablation pitfalls.</p><div class="card-foot"><span>2026-12-06</span><a href="/en/tela-v0421-codecopsd-ref2va-13-benchmarks/">Read Benchmark →</a></div></div></article><article class="card"><a href="/en/threejs-minimax-h3-48-camera-control-lab/"><img src="/assets/threejs-minimax-h3-48-camera-control-lab/cover.png" alt="Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock &amp; 5-Actor Blocking" loading="lazy" /></a><div class="card-body"><span class="card-cat">3D Camera Control</span><h3 class="card-title"><a href="/en/threejs-minimax-h3-48-camera-control-lab/">Three.js × MiniMax H3 48-Experiment Boundary Lab: Zero-Fog Wireframe, 24fps Audio Lock &amp; 5-Actor Blocking</a></h3><p class="card-desc">185 verified GPU runs mapping exact MiniMax H3 3D control thresholds: wireframe vs solid clay (Edge F1 0.5088), keep_steps=2 fog cutoff (20.8% to 2.9%), 24.0fps vocoder pitch lock, and surgical mask editing.</p><div class="card-foot"><span>2026-12-01</span><a href="/en/threejs-minimax-h3-48-camera-control-lab/">Read Benchmark →</a></div></div></article>
+</section>
+
+<h2 class="sec-h">Free MIT Open-Source Interactive Kits</h2>
+<section class="grid">
+<article class="card"><div class="card-body"><span class="card-cat">Open-Source Toolkit (MIT)</span><h3 class="card-title"><a href="https://835213.xyz/minimax-h3-ugc-kit/en/">MiniMax H3 Local AI UGC Prompt Builder</a></h3><p class="card-desc">Zero-login-gate 4-step prompt builder (--no-ref-vae 2x2 sheets, camera binary lock, same-seed VRAM benchmarks).</p><div class="card-foot"><a href="https://835213.xyz/minimax-h3-ugc-kit/en/">Open Live Tool →</a><a href="https://github.com/superfang-119/minimax-h3-ugc-kit" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></article><article class="card"><div class="card-body"><span class="card-cat">Open-Source Toolkit (MIT)</span><h3 class="card-title"><a href="https://835213.xyz/comfyui-minimax-h3-3d-kit/">ComfyUI MiniMax H3 3D Wireframe Camera Kit</a></h3><p class="card-desc">Zero-dependency 24.0fps Three.js wireframe camera rig studio, keep_steps=2 zero-fog recipes &amp; 17k+5 frame guard.</p><div class="card-foot"><a href="https://835213.xyz/comfyui-minimax-h3-3d-kit/">Open Live Tool →</a><a href="https://github.com/superfang-119/comfyui-minimax-h3-3d-kit" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></article>
+</section>
+
+    <footer>
+      <span>Fang Zhiwei · MiniMax H3 Local GPU Lab · Same-Seed Hardware-Verified Benchmarks</span>
+      <span><a href="https://x.com/superfang119" target="_blank" rel="noopener noreferrer">X (@superfang119)</a> · <a href="https://github.com/superfang-119" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/feed.xml">RSS</a></span>
+    </footer>
+  </main>
+</body>
+</html>
